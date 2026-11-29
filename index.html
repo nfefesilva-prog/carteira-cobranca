@@ -187,7 +187,7 @@ tbody td{padding:10px 12px;font-size:13px;color:var(--text);white-space:nowrap;v
       onkeydown="if(event.key==='Enter')doLogin()">
     <button class="login-btn" onclick="doLogin()">ENTRAR</button>
     <div class="login-err" id="login-err"></div>
-    <div class="login-hint">Informe seu nome: Bruna, Grécia, Nara, Kelly ou Paulo</div>
+    <div class="login-hint">Informe seu nome: Nara, Kelly ou Paulo</div>
   </div>
 </div>
 
@@ -760,9 +760,6 @@ async function sbDel(table,uid_val){
 
 // ===== USERS — acesso por nome ou email Leo =====
 const USERS={
-  'bruna':  {nome:'Bruna', role:'cobradora'},
-  'grecia': {nome:'Grécia',role:'cobradora'},
-  'grécia': {nome:'Grécia',role:'cobradora'},
   'nara':   {nome:'Nara',  role:'admin'},
   'kelly':  {nome:'Kelly', role:'editor'},
   'paulo':  {nome:'Paulo', role:'editor'},
@@ -782,7 +779,7 @@ function doLogin(){
   const val=document.getElementById('login-name').value;
   const err=document.getElementById('login-err');
   const user=resolveUser(val);
-  if(!user){err.textContent='Nome não reconhecido. Tente: Bruna, Grécia, Nara, Kelly ou Paulo.';return;}
+  if(!user){err.textContent='Nome não reconhecido. Tente: Nara, Kelly ou Paulo.';return;}
   err.textContent='';
   currentUser={...user};
   sessionStorage.setItem('leoUser',JSON.stringify(currentUser));
