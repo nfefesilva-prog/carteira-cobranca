@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juridico — Leo Madeiras</title>
   <style>
@@ -360,6 +359,7 @@ td{padding:10px 12px;font-size:13px}
 .mig-box.erro{background:#fef2f2;border-color:#fecaca}
 @media print{.jhead,.tab-chips,.page-header,.page-divider{display:none!important}}
 
+  
   </style>
 </head>
 <body>
@@ -370,6 +370,7 @@ td{padding:10px 12px;font-size:13px}
     <div class="tab-chips" id="chips-views"></div>
   </div>
   <div class="jacoes">
+    <button id="btn-fix-datas" class="btn btn-outline" style="border-color:#d97706;color:#d97706" onclick="fixTodasDatas()">🔧 Corrigir Datas</button>
     <button class="btn btn-primary" onclick="novoProcesso()">＋ Novo Processo</button>
     <button class="btn btn-outline" onclick="openRelatorio()">📄 Gerar Relatório</button>
   </div>
@@ -380,7 +381,7 @@ td{padding:10px 12px;font-size:13px}
 
   <!-- PAINEL -->
   <div id="view-painel" class="content">
-    <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi-grid" id="kpi-grid" style="grid-template-columns:repeat(6,1fr)">
     <div class="kpi-card k-verde">
       <div class="kpi-label"><span class="kpi-dot" style="background:var(--verde-lima)"></span>Processos Ativos</div>
       <div class="kpi-num" id="kpi-n-ativos">—</div>
@@ -393,11 +394,6 @@ td{padding:10px 12px;font-size:13px}
       <div class="kpi-val" id="kpi-v-neg">—</div>
       <div class="kpi-sub">Valor negociado</div>
     </div>
-    <div class="kpi-card k-ouro">
-      <div class="kpi-label"><span class="kpi-dot" style="background:#d97706"></span>Carteira em Aberto</div>
-      <div class="kpi-num" style="font-size:17px" id="kpi-carteira">—</div>
-      <div class="kpi-val" style="font-size:11.5px;color:var(--cinza);font-weight:400">Ativo + Negociado</div>
-    </div>
     <div class="kpi-card k-cinza">
       <div class="kpi-label"><span class="kpi-dot" style="background:#6b7280"></span>Arquivados / Perda</div>
       <div class="kpi-num" id="kpi-n-arq">—</div>
@@ -406,12 +402,12 @@ td{padding:10px 12px;font-size:13px}
     <div class="kpi-card k-verde2">
       <div class="kpi-label"><span class="kpi-dot" style="background:#15803d"></span>Total Recebido</div>
       <div class="kpi-num" style="font-size:17px" id="kpi-recebido">—</div>
-      <div class="kpi-sub">Histórico de recebimentos</div>
+      <div class="kpi-sub">Recebimentos em 2026</div>
     </div>
     <div class="kpi-card k-verde">
       <div class="kpi-label"><span class="kpi-dot" style="background:var(--amarelo-leo)"></span>Clientes Jurídico</div>
       <div class="kpi-num" id="kpi-total">—</div>
-      <div class="kpi-val" style="font-size:11.5px;color:var(--cinza);font-weight:400">Total histórico</div>
+      <div class="kpi-val" style="font-size:11.5px;color:var(--cinza);font-weight:400">Ativos + Neg. + Perdas</div>
     </div>
   </div>
   </div>
@@ -420,7 +416,7 @@ td{padding:10px 12px;font-size:13px}
   <div id="view-ativos" class="content" style="display:none">
     <div class="filters-bar">
       <div class="search-box">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
         <input type="text" id="s-ativos" placeholder="Buscar..." oninput="renderAtivos()">
       </div>
       <select class="fsel" id="f-ativos-regiao" onchange="renderAtivos()"><option value="">Todas as cidades</option></select>
@@ -436,7 +432,7 @@ td{padding:10px 12px;font-size:13px}
     <div class="table-wrap">
       <div class="table-head-bar"><h3>Processos Ativos</h3></div>
       <table><thead><tr>
-        <th>Requerido</th><th>Status</th><th>Fase Atual</th><th>Valor</th><th>Cidade</th><th>Histórico</th>
+        <th>Requerido</th><th>Status</th><th>Fase Atual</th><th>Valor</th><th>Custas</th><th>Cidade</th><th>Histórico</th>
       </tr></thead><tbody id="tbody-ativos"></tbody></table>
     </div>
   </div>
@@ -445,7 +441,7 @@ td{padding:10px 12px;font-size:13px}
   <div id="view-negociados" class="content" style="display:none">
     <div class="filters-bar">
       <div class="search-box">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
         <input type="text" id="s-neg" placeholder="Buscar..." oninput="renderNeg()">
       </div>
       <span class="filter-count" id="cnt-neg"></span>
@@ -453,7 +449,7 @@ td{padding:10px 12px;font-size:13px}
     <div class="table-wrap">
       <div class="table-head-bar"><h3>Acordos Negociados</h3></div>
       <table><thead><tr>
-        <th>Requerido</th><th>Valor Líquido</th><th>Valor Negociado</th><th>Parcelas</th><th>Data Acordo</th><th>Histórico</th>
+        <th>Requerido</th><th></th><th>Valor Líquido</th><th>Valor Negociado</th><th>Custas</th><th>Parcelas</th><th>Data Acordo</th><th>Histórico</th>
       </tr></thead><tbody id="tbody-neg"></tbody></table>
     </div>
   </div>
@@ -462,7 +458,7 @@ td{padding:10px 12px;font-size:13px}
   <div id="view-pagos" class="content" style="display:none">
     <div class="filters-bar">
       <div class="search-box">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
         <input type="text" id="s-pagos" placeholder="Buscar..." oninput="renderPagos()">
       </div>
       <select class="fsel" id="f-pagos-ano" onchange="renderPagos()"><option value="">Todos os anos</option></select>
@@ -471,7 +467,7 @@ td{padding:10px 12px;font-size:13px}
     <div class="table-wrap">
       <div class="table-head-bar"><h3>Processos Pagos / Encerrados</h3></div>
       <table><thead><tr>
-        <th>Requerido</th><th>Valor Líquido</th><th>Valor Recebido</th><th>Data Pagamento</th><th>Cidade</th>
+        <th>Requerido</th><th>Valor Líquido</th><th>Valor Recebido</th><th>Custas</th><th>Data Pagamento</th><th>Cidade</th>
       </tr></thead><tbody id="tbody-pagos"></tbody></table>
     </div>
   </div>
@@ -485,17 +481,17 @@ td{padding:10px 12px;font-size:13px}
     <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
       <div class="kpi-card k-cinza">
         <div class="kpi-label"><span class="kpi-dot" style="background:#6b7280"></span>Total de Processos</div>
-        <div class="kpi-num">13</div>
+        <div class="kpi-num" id="arq-n">—</div>
         <div class="kpi-sub">Encerrados / Arquivados</div>
       </div>
       <div class="kpi-card k-cinza" style="border-top-color:#991b1b">
         <div class="kpi-label"><span class="kpi-dot" style="background:#991b1b"></span>Valor Não Recuperado</div>
-        <div class="kpi-num" style="font-size:18px">R$ 144.408,00</div>
+        <div class="kpi-num" style="font-size:18px" id="arq-valor">—</div>
         <div class="kpi-sub">Valor líquido perdido</div>
       </div>
       <div class="kpi-card k-cinza" style="border-top-color:#d97706">
         <div class="kpi-label"><span class="kpi-dot" style="background:#d97706"></span>Custas Investidas</div>
-        <div class="kpi-num" style="font-size:18px">R$ 9.342,98</div>
+        <div class="kpi-num" style="font-size:18px" id="arq-custas">—</div>
         <div class="kpi-sub">Total sem retorno</div>
       </div>
     </div>
@@ -603,10 +599,12 @@ function renderKPIs() {
     const totalAtivo = DB.ativo.reduce((s,d)=>s+(d.valor||0),0);
     const negAtivos = DB.acordos.filter(d=>d.valorNegociado>0);
     const totalNegVal = negAtivos.reduce((s,d)=>s+(d.valorNegociado||0),0);
-    const totalRec = DB.pagos.reduce((s,d)=>s+(d.valorRecebido||0),0);
+    const totalRec = DB.pagos.filter(d=>(d.dataPagamento||'').startsWith('2026')).reduce((s,d)=>s+(d.valorRecebido||0),0);
     const totalArq = DB.arquivados.reduce((s,d)=>s+(d.valor||0),0);
     const carteira = totalAtivo + totalNegVal;
-    const totalClientes = DB.ativo.length + DB.acordos.length + DB.pagos.length + DB.arquivados.length;
+    const totalClientes = DB.ativo.length + DB.acordos.length + DB.arquivados.length;
+    // Total custas de TODOS os processos
+    const totalCustasGeral = [...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados].reduce((s,d)=>s+(d.gastos||0),0);
     const el = (id) => document.getElementById(id);
     if(el('kpi-n-ativos')) el('kpi-n-ativos').textContent = DB.ativo.length;
     if(el('kpi-v-ativos')) el('kpi-v-ativos').textContent = fmt(totalAtivo);
@@ -617,6 +615,7 @@ function renderKPIs() {
     if(el('kpi-v-arq')) el('kpi-v-arq').textContent = fmt(totalArq);
     if(el('kpi-n-arq')) el('kpi-n-arq').textContent = DB.arquivados.length;
     if(el('kpi-total')) el('kpi-total').textContent = totalClientes;
+    if(el('kpi-custas-geral')) el('kpi-custas-geral').textContent = fmt(totalCustasGeral);
   } catch(e) { console.warn('renderKPIs:', e); }
 }
 
@@ -649,11 +648,14 @@ function renderAtivos() {
     const st = getStatusLabel(d);
     const hist = getHist(d.cod);
     const fase = (d.fase||'').slice(0,80)+(d.fase?.length>80?'...':'');
+    const totalCustasAtivo = custasTotal(d);
+    const custasAtivo = totalCustasAtivo>0 ? `<span style="color:#d97706;font-weight:700;font-size:12px">${fmt(totalCustasAtivo)}</span>` : '<span style="color:#d1d5db">—</span>';
     return `<tr onclick="openModal('${d.cod}','ativo')">
-      <td class="td-nome">${d.nome}<small>${d.regiao||''}</small></td>
+      <td class="td-nome">${d.nome}<small>${d.cliente&&d.cliente!==d.nome?'Cliente: '+d.cliente:''}</small><small style="color:var(--cinza)">${d.regiao||''}</small></td>
       <td><span class="tag ${st.cls}">${st.label}</span></td>
       <td class="td-fase">${fase||'—'}</td>
       <td class="td-val">${fmt(d.valor)}</td>
+      <td>${custasAtivo}</td>
       <td style="font-size:12px;color:var(--cinza)">${d.regiao||'—'}</td>
       <td>${hist.length>0?`<span class="hist-badge">📋 ${hist.length}</span>`:'<span style="color:#d1d5db">—</span>'}</td>
     </tr>`;
@@ -672,11 +674,14 @@ function renderNeg() {
     const inadBtn = inad
       ? `<button class="btn btn-red" style="padding:3px 9px;font-size:11px;border-radius:6px" onclick="toggleInadimplente('${d.cod}',event)" title="Clique para remover inadimplência">⚠️ Inadimplente</button>`
       : `<button class="btn btn-ghost" style="padding:3px 9px;font-size:11px;border-radius:6px;color:var(--cinza)" onclick="toggleInadimplente('${d.cod}',event)" title="Marcar como inadimplente">Marcar inad.</button>`;
+    const totalCustasNeg = custasTotal(d);
+    const custasNeg = totalCustasNeg>0 ? `<span style="color:#d97706;font-weight:700;font-size:12px">${fmt(totalCustasNeg)}</span>` : '<span style="color:#d1d5db">—</span>';
     return `<tr onclick="openModal('${d.cod}','negociado')" style="${inad?'background:#fff5f5':''}">
       <td class="td-nome">${d.nome}<small>${inad?'⚠️ Inadimplente':''}</small></td>
       <td>${inadBtn}</td>
       <td class="td-val">${fmt(d.valor)}</td>
       <td class="td-val" style="color:var(--azul)">${fmt(d.valorNegociado)}</td>
+      <td>${custasNeg}</td>
       <td style="font-size:12.5px;color:var(--cinza)">${d.parcelas||'—'}</td>
       <td style="font-size:12.5px;color:var(--cinza)">${d.dataAcordo?fmtDate(d.dataAcordo):'—'}</td>
       <td>${hist.length>0?`<span class="hist-badge">📋 ${hist.length}</span>`:'<span style="color:#d1d5db">—</span>'}</td>
@@ -694,18 +699,29 @@ function renderPagos() {
   if(ano) rows = rows.filter(d => d.dataPagamento?.startsWith(ano));
   document.getElementById('cnt-pagos').textContent = rows.length+' processo(s)';
   const totalRec = rows.reduce((s,d)=>s+d.valorRecebido,0);
-  document.getElementById('tbody-pagos').innerHTML = rows.map(d => `
+  document.getElementById('tbody-pagos').innerHTML = rows.map(d => {
+    const totalCustasP = custasTotal(d);
+    const custasP = totalCustasP>0 ? `<span style="color:#d97706;font-weight:700;font-size:12px">${fmt(totalCustasP)}</span>` : '<span style="color:#d1d5db">—</span>';
+    return `
     <tr onclick="openModal('${d.cod}','pago')" style="cursor:pointer">
       <td class="td-nome">${d.nome}<small>${d.cliente!==d.nome?d.cliente:''}</small></td>
       <td class="td-val">${fmt(d.valor)}</td>
       <td class="td-val" style="color:#15803d">${fmt(d.valorRecebido)}</td>
+      <td>${custasP}</td>
       <td style="font-size:12.5px;color:var(--cinza)">${d.dataPagamento?fmtDate(d.dataPagamento):'—'}</td>
       <td style="font-size:12.5px;color:var(--cinza)">${d.regiao||'—'}</td>
-    </tr>`).join('');
+    </tr>`;
+  }).join('');
 }
 
 // ── RENDER PERDAS ──
 function renderPerdas() {
+  const totalArqVal = DB.arquivados.reduce((s,d)=>s+(d.valor||0),0);
+  const totalArqCustas = DB.arquivados.reduce((s,d)=>s+(d.gastos||0),0);
+  const el = id => document.getElementById(id);
+  if(el('arq-n')) el('arq-n').textContent = DB.arquivados.length;
+  if(el('arq-valor')) el('arq-valor').textContent = fmt(totalArqVal);
+  if(el('arq-custas')) el('arq-custas').textContent = fmt(totalArqCustas);
   document.getElementById('tbody-perdas').innerHTML = DB.arquivados.map(d => `
     <tr onclick="openModalArquivado('${d.cod}')" style="cursor:pointer" title="Clique para ver detalhes ou reativar">
       <td class="td-nome">${d.nome}<small>${d.cliente!==d.nome?d.cliente:''}</small></td>
@@ -722,81 +738,114 @@ function renderPrestacao() {
   const sel = document.getElementById('pc-ano-sel');
   const ano = sel ? sel.value : '2026';
   const isAll = ano === 'all';
+  const lblAno = isAll ? '(Todos os anos)' : ano;
 
+  // ── Pagos filtrados por ano ──
   const pagosAno = DB.pagos.filter(d => isAll || (d.dataPagamento||'').startsWith(ano));
   const totalRecAno = pagosAno.reduce((s,d) => s + (d.valorRecebido||0), 0);
 
+  // ── Ativos por ano de distribuição ──
+  const ativosAno = DB.ativo.filter(d => isAll || d.ano === ano);
+  const totalAtivoAno = ativosAno.reduce((s,d) => s + (d.valor||0), 0);
+
+  // ── Negociados por ano do acordo ──
+  const negAno = DB.acordos.filter(d => isAll || (d.dataAcordo||'').startsWith(ano));
+  const totalNegAno = negAno.reduce((s,d) => s + (d.valorNegociado||0), 0);
+
+  // ── Custas: com data → filtra pelo ano; sem data → assume 2025
   let totalCustas = 0, itensCustas = [];
-  [...DB.ativo,...DB.acordos].forEach(d => {
-    getCustas(d.cod).filter(c => isAll || c.ano === ano).forEach(c => {
-      totalCustas += c.valor;
-      itensCustas.push({nome: d.nome, desc: c.descricao, valor: c.valor});
-    });
+  [...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados].forEach(d => {
+    const custasProc = getCustas(d.cod);
+    if(custasProc.length > 0) {
+      custasProc.forEach(c => {
+        const dataISO = fixDate(c.data||'');
+        const anoC = dataISO ? dataISO.slice(0,4) : '2025';
+        if(isAll || anoC === ano) {
+          totalCustas += c.valor||0;
+          itensCustas.push({nome: d.nome, desc: c.descricao||'Custas', valor: c.valor||0});
+        }
+      });
+    } else if(d.gastos > 0) {
+      // gastos sem custa detalhada no cache → assume 2025
+      if(isAll || ano === '2025') {
+        totalCustas += d.gastos;
+        itensCustas.push({nome: d.nome, desc: 'Custas processuais', valor: d.gastos});
+      }
+    }
   });
 
+  // ── Juros = valorRecebido − valorLíquido dos pagos do ano ──
+  const jurosAno = pagosAno.reduce((s,d) => s + ((d.valorRecebido||0) - (d.valor||0)), 0);
+  const saldo = jurosAno - totalCustas;
+  const corSaldo = saldo >= 0 ? '#15803d' : 'var(--vermelho)';
+  const saldoTexto = saldo >= 0 ? '✅ Saldo positivo de ' : '⚠️ Saldo negativo de ';
+
+  // ── Cards superiores ──
   const cardsEl = document.getElementById('pc-cards-grid');
   if (cardsEl) cardsEl.innerHTML =
     '<div class="pc-card" style="border-top:3px solid var(--verde-lima)">' +
       '<div style="font-size:20px;margin-bottom:8px">⚖️</div>' +
       '<h4>Processos Ativos</h4>' +
       '<div class="pcn">' + DB.ativo.length + '</div>' +
-      '<div class="pcs">Total: <strong>R$ 714.342,06</strong></div>' +
+      '<div class="pcs">Total: <strong>' + fmt(DB.ativo.reduce((s,d)=>s+(d.valor||0),0)) + '</strong></div>' +
     '</div>' +
     '<div class="pc-card" style="border-top:3px solid var(--azul)">' +
       '<div style="font-size:20px;margin-bottom:8px">🤝</div>' +
-      '<h4>Negociados</h4>' +
-      '<div class="pcn">' + DB.acordos.length + '</div>' +
-      '<div class="pcs">Negociado: <strong>R$ 389.585,17</strong></div>' +
+      '<h4>Negociados ' + lblAno + '</h4>' +
+      '<div class="pcn">' + negAno.length + '</div>' +
+      '<div class="pcs">Negociado: <strong>' + fmt(totalNegAno) + '</strong></div>' +
     '</div>' +
     '<div class="pc-card" style="border-top:3px solid #15803d">' +
       '<div style="font-size:20px;margin-bottom:8px">✅</div>' +
-      '<h4>Pagos ' + (isAll ? '(Todos)' : ano) + '</h4>' +
+      '<h4>Pagos ' + lblAno + '</h4>' +
       '<div class="pcn">' + pagosAno.length + '</div>' +
       '<div class="pcs">Recebido: <strong>' + fmt(totalRecAno) + '</strong></div>' +
     '</div>';
 
+  // ── Linhas pagos ──
   const pagosRows = pagosAno.length > 0
     ? pagosAno.map(d =>
         '<div class="pc-row"><span class="pl">' + d.nome + '</span><span class="pv pos">' + fmt(d.valorRecebido) + '</span></div>'
       ).join('') +
       '<div class="pc-row" style="border-top:2px solid var(--verde-borda);margin-top:6px;padding-top:10px">' +
-        '<span class="pl" style="font-weight:700">Total recebido ' + (isAll ? 'geral' : ano) + '</span>' +
+        '<span class="pl" style="font-weight:700">Total recebido ' + lblAno + '</span>' +
         '<span class="pv pos" style="font-size:16px">' + fmt(totalRecAno) + '</span>' +
       '</div>'
     : '<p style="color:var(--cinza);font-size:13px">Nenhum pagamento registrado' + (isAll ? '.' : ' em ' + ano + '.') + '</p>';
 
+  // ── Linhas custas ──
   const custasRows = itensCustas.length > 0
     ? itensCustas.slice(0,6).map(i =>
         '<div class="pc-row"><span class="pl" style="font-size:12px">' + i.nome.split(' ').slice(0,2).join(' ') + ' · ' + i.desc + '</span><span class="pv neg" style="font-size:12px">' + fmt(i.valor) + '</span></div>'
       ).join('') +
       (itensCustas.length > 6 ? '<p style="font-size:11px;color:var(--cinza);margin-top:4px">+' + (itensCustas.length-6) + ' outros</p>' : '') +
       '<div class="pc-row" style="border-top:2px solid var(--borda);margin-top:6px;padding-top:10px">' +
-        '<span class="pl" style="font-weight:700">Total custas</span>' +
+        '<span class="pl" style="font-weight:700">Total custas ' + lblAno + '</span>' +
         '<span class="pv neg">' + fmt(totalCustas) + '</span>' +
       '</div>'
-    : '<p style="color:var(--cinza);font-size:13px">Nenhuma custa registrada. Lance na ficha de cada processo.</p>';
+    : '<p style="color:var(--cinza);font-size:13px">Nenhuma custa registrada.</p>';
 
   const bodyEl = document.getElementById('pc-dynamic-body');
   if (!bodyEl) return;
   bodyEl.innerHTML =
     '<div class="pc-row2">' +
       '<div class="pc-list">' +
-        '<h4>✅ Processos Quitados ' + (isAll ? '(Todos)' : ano) + '</h4>' +
+        '<h4>✅ Processos Quitados ' + lblAno + '</h4>' +
         pagosRows +
       '</div>' +
       '<div class="pc-list">' +
-        '<h4>💸 Custas Processuais ' + (isAll ? '(Todos)' : ano) + '</h4>' +
+        '<h4>💸 Custas Processuais ' + lblAno + '</h4>' +
         custasRows +
       '</div>' +
     '</div>' +
     '<div class="pc-list" style="margin-bottom:20px">' +
-      '<h4>📊 Resumo Consolidado</h4>' +
-      '<div class="pc-row"><span class="pl">Carteira ativa (cobrança)</span><span class="pv">R$ 714.342,06</span></div>' +
-      '<div class="pc-row"><span class="pl">Total negociado em acordos</span><span class="pv">R$ 389.585,17</span></div>' +
-      '<div class="pc-row"><span class="pl">Total em carteira aberta</span><span class="pv" style="font-size:15px;color:var(--verde-escuro)">R$ 1.103.927,23</span></div>' +
-      '<div class="pc-row"><span class="pl">Total histórico recebido</span><span class="pv pos">R$ 177.080,12</span></div>' +
-      '<div class="pc-row"><span class="pl">Inadimplentes (acordos)</span><span class="pv neg">R$ 208.324,37</span></div>' +
-      '<div class="pc-row"><span class="pl">Arquivados / perda</span><span class="pv neg">13 casos · R$ 144.408,00</span></div>' +
+      '<h4>💰 Custas e Resultados Financeiros ' + lblAno + '</h4>' +
+      '<div class="pc-row"><span class="pl">Gasto com custas processuais ' + lblAno + '</span><span class="pv neg">' + fmt(totalCustas) + '</span></div>' +
+      '<div class="pc-row"><span class="pl">' + (jurosAno >= 0 ? 'Juros recebidos dos títulos pagos ' : 'Descontos concedidos nos títulos pagos ') + lblAno + '</span><span class="pv ' + (jurosAno >= 0 ? 'pos' : 'neg') + '">' + fmt(Math.abs(jurosAno)) + '</span></div>' +
+      '<div class="pc-row" style="border-top:2px solid var(--borda);margin-top:6px;padding-top:10px">' +
+        '<span class="pl" style="font-weight:600">' + saldoTexto + fmt(Math.abs(saldo)) + ' — comparativo entre juros e despesas</span>' +
+        '<span class="pv" style="color:' + corSaldo + ';font-weight:800">' + fmt(Math.abs(saldo)) + '</span>' +
+      '</div>' +
     '</div>';
 }
 function renderPcCustas() { renderPrestacao(); }
@@ -839,7 +888,7 @@ function renderModalBody(d) {
     <div class="tl-item">
       <div class="tl-dot tl-dot-custa">💸</div>
       <div class="tl-content">
-        <div class="tl-date">${c.data} <span style="color:${c.ano===ano?'var(--verde-lima)':'var(--cinza)'}">${c.ano}</span> <button class="tl-del" onclick="delCusta('${d.cod}','${c.id}')" title="Excluir custa">🗑️</button></div>
+        <div class="tl-date">${fmtDataBR(c.data)} <button class="tl-del" onclick="delCusta('${d.cod}','${c.id}')" title="Excluir custa">🗑️</button></div>
         <div class="tl-text"><strong>${fmt(c.valor)}</strong> — ${c.descricao}</div>
       </div>
     </div>`).join('') : '<p style="color:var(--cinza);font-size:13px;padding:6px 0">Nenhuma custa registrada.</p>';
@@ -1152,9 +1201,6 @@ function salvarNovoProcesso() {
   const cod  = document.getElementById('np-cod').value.trim();
   const valor = parseFloat(document.getElementById('np-valor').value) || 0;
   if (!nome || !cod) { showToast('⚠️ Preencha ao menos Nome e Cód. Leo'); return; }
-  // Check duplicate cod
-  const allCods = [...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados].map(d=>d.cod);
-  if (allCods.includes(cod)) { showToast('⚠️ Cód. Leo já existe na carteira'); return; }
   const novo = {
     nome: nome,
     cliente: document.getElementById('np-cliente').value.trim() || nome,
@@ -1387,7 +1433,7 @@ async function apiCall(method, path, body){
     return {processos:p, historico:h.map(withId).sort(byDateDesc), pagamentos:g.map(withId).sort(byDateDesc), custas:c.map(withId).sort(byDateDesc)};
   }
   if(res==="processos"){
-    if(method==="POST"){ const row={...body,_uid:"p_"+body.cod,created_at:new Date().toISOString()}; await tSave("processos",row); return [row]; }
+    if(method==="POST"){ if(RAW.processos["p_"+body.cod]) throw new Error("Cód. Leo já existe"); const row={...body,_uid:"p_"+body.cod,created_at:new Date().toISOString()}; await tSave("processos",row); return [row]; }
     const uid = "p_"+key;
     if(method==="PUT"){ const row={...(RAW.processos[uid]||{cod:key,_uid:uid}),...body}; await tSave("processos",row); return [row]; }
     if(method==="DELETE"){
@@ -1401,21 +1447,6 @@ async function apiCall(method, path, body){
     if(method==="DELETE"){ await tDel(res,key); return []; }
   }
   throw new Error("Operação não suportada: "+method+" "+path);
-}
-
-async function loadAllData(){
-  const data = await apiCall("GET","/api/processos");
-  const {processos,historico,pagamentos,custas} = data;
-  DB.ativo = processos.filter(p=>p.aba==="ATIVO").map(mapP);
-  DB.acordos = processos.filter(p=>p.aba==="ACORDOS").map(mapP);
-  DB.pagos = processos.filter(p=>p.aba==="PAGOS").map(mapP);
-  DB.arquivados = processos.filter(p=>p.aba==="ARQUIVADOS").map(mapP);
-  HIST_CACHE={}; PGTO_CACHE={}; CUSTA_CACHE={};
-  for(const h of historico){const c=h.processo_cod;if(!HIST_CACHE[c])HIST_CACHE[c]=[];HIST_CACHE[c].push({id:h.id,data:new Date(h.created_at).toLocaleDateString("pt-BR"),texto:h.texto,autor:h.responsavel});}
-  for(const p of pagamentos){const c=p.processo_cod;if(!PGTO_CACHE[c])PGTO_CACHE[c]=[];PGTO_CACHE[c].push({id:p.id,valor:p.valor,data:p.data_pgto,obs:p.obs});}
-  for(const cu of custas){const c=cu.processo_cod;if(!CUSTA_CACHE[c])CUSTA_CACHE[c]=[];CUSTA_CACHE[c].push({id:cu.id,descricao:cu.descricao,valor:cu.valor,data:cu.data_custa});}
-  renderKPIs(); populateFilters(); renderChips(); setTimeout(renderPrestacao,100);
-  return processos.length;
 }
 
 // ===== MIGRAÇÃO ÚNICA: Supabase (Worker antigo) -> API da Carteira =====
@@ -1454,7 +1485,28 @@ async function migrarSupabase(){
   }catch(e){ box.className="mig-box erro"; box.innerHTML=`<strong>Falha na migração:</strong> ${e.message}`; }
 }
 
-function mapP(p){return{cod:p.cod,nome:p.nome,cliente:p.cliente||p.nome,ano:p.ano||"",valor:p.valor||0,gastos:p.gastos||0,fase:p.fase||"",regiao:p.regiao||"",aba:p.aba,motivo:p.motivo||"",valorNegociado:p.valor_negociado||0,parcelas:p.parcelas||"",dataAcordo:p.data_acordo||"",valorRecebido:p.valor_recebido||0,dataPagamento:p.data_pagamento||"",situacaoAtual:p.situacao_atual||"",inadimplente:!!p.inadimplente};}
+
+async function loadAllData() {
+  const data = await apiCall("GET","/api/processos");
+  const {processos,historico,pagamentos,custas} = data;
+  DB.ativo = processos.filter(p=>p.aba==="ATIVO").map(mapP);
+  DB.acordos = processos.filter(p=>p.aba==="ACORDOS FEITOS"||p.aba==="ACORDOS").map(mapP);
+  DB.pagos = processos.filter(p=>p.aba==="PAGOS").map(mapP);
+  DB.arquivados = processos.filter(p=>p.aba==="ARQUIVADOS"||p.aba==="ARQUIVADOS E PERDAS"||p.aba==="ARQUIVADO"||(p.aba===""&&p.cod&&!DB.pagos.find(x=>x.cod===p.cod)&&(p.motivo||'').length>0)).map(mapP);
+  // Corrigir registros sem cod que não podem ser atualizados via API
+  const enilton = DB.pagos.find(d=>d.nome==="ENILTON TAVARES DE AMORIM");
+  if(enilton){ enilton.valorRecebido=19545.50; enilton.dataPagamento="2026-04-13"; enilton.valor=15594.72; }
+  HIST_CACHE={}; PGTO_CACHE={}; CUSTA_CACHE={};
+  for(const h of historico){const c=h.processo_cod;if(!HIST_CACHE[c])HIST_CACHE[c]=[];HIST_CACHE[c].push({id:h.id,data:new Date(h.created_at).toLocaleDateString("pt-BR"),texto:h.texto,autor:h.responsavel});}
+  for(const p of pagamentos){const c=p.processo_cod;if(!PGTO_CACHE[c])PGTO_CACHE[c]=[];PGTO_CACHE[c].push({id:p.id,valor:p.valor,data:p.data_pgto,obs:p.obs});}
+  for(const cu of custas){const c=cu.processo_cod;if(!CUSTA_CACHE[c])CUSTA_CACHE[c]=[];CUSTA_CACHE[c].push({id:cu.id,descricao:cu.descricao,valor:cu.valor,data:cu.data_custa});}
+  renderKPIs(); populateFilters(); renderChips(); setTimeout(renderPrestacao,100);
+  return processos.length;
+}
+function fmtDataBR(s){ s=fixDate(s||''); return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):(s||'—'); }
+function custasTotal(d){ const linhas=getCustas(d.cod).reduce((s,c)=>s+(c.valor||0),0); return Math.max(d.gastos||0, linhas); }
+function fixDate(s){ if(!s)return ''; if(/^\d{2}\/\d{2}\/\d{4}$/.test(s)){const[d,m,a]=s.split('/');return `${a}-${m}-${d}`;} return s; }
+function mapP(p){return{cod:p.cod,nome:p.nome,cliente:p.cliente||p.nome,ano:p.ano||"",valor:p.valor||0,gastos:p.gastos||0,fase:p.fase||"",regiao:p.regiao||"",aba:p.aba,motivo:p.motivo||"",valorNegociado:p.valor_negociado||0,parcelas:p.parcelas||"",dataAcordo:fixDate(p.data_acordo||""),valorRecebido:p.valor_recebido||0,dataPagamento:fixDate(p.data_pagamento||""),situacaoAtual:p.situacao_atual||"",inadimplente:!!p.inadimplente};}
 function getHist(cod){return HIST_CACHE[cod]||[];}
 function getCustas(cod){return CUSTA_CACHE[cod]||[];}
 function getPgtos(cod){return PGTO_CACHE[cod]||[];}
@@ -1499,6 +1551,25 @@ async function delHist(cod,id){
   const d=[...DB.ativo,...DB.acordos].map(x=>getClient(x)).find(x=>x.cod===cod);if(d)renderModalBody(d);}
   catch(e){showToast("Erro: "+e.message);}
 }
+async function fixTodasDatas(){
+  const todos = [...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados];
+  const paraBrasil = s => /^\d{2}\/\d{2}\/\d{4}$/.test(s);
+  const toISO = s => { const [d,m,a]=s.split('/'); return `${a}-${m}-${d}`; };
+  let corrigidos = 0;
+  for(const proc of todos){
+    const fixes = {};
+    if(paraBrasil(proc.dataPagamento)){ fixes.data_pagamento = toISO(proc.dataPagamento); proc.dataPagamento = fixes.data_pagamento; }
+    if(paraBrasil(proc.dataAcordo)){ fixes.data_acordo = toISO(proc.dataAcordo); proc.dataAcordo = fixes.data_acordo; }
+    if(Object.keys(fixes).length > 0){
+      try{ await apiCall("PUT","/api/processos/"+encodeURIComponent(proc.cod), fixes); corrigidos++; }
+      catch(e){ console.warn("Erro em "+proc.cod, e); }
+    }
+  }
+  renderPagos(); renderNeg(); renderKPIs(); renderPrestacao();
+  const btn = document.getElementById("btn-fix-datas");
+  if(btn) btn.remove();
+  showToast(corrigidos > 0 ? `✅ ${corrigidos} data(s) corrigida(s)!` : "✅ Nenhuma data com problema encontrada!");
+}
 async function salvarPgto(){
   if(!currentCod)return;
   const val=parseFloat(document.getElementById("pgto-val").value);
@@ -1506,8 +1577,9 @@ async function salvarPgto(){
   const obs=document.getElementById("pgto-obs").value.trim();
   if(!val||val<=0){showToast("Informe o valor");return;}
   const dtFmt=dt?new Date(dt+"T12:00").toLocaleDateString("pt-BR"):new Date().toLocaleDateString("pt-BR");
+  const dtISO=dt?dt:new Date().toISOString().slice(0,10);
   try{
-    const res=await apiCall("POST","/api/pagamentos",{processo_cod:currentCod,valor:val,data_pgto:dtFmt,obs});
+    const res=await apiCall("POST","/api/pagamentos",{processo_cod:currentCod,valor:val,data_pgto:dtISO,obs});
     if(!PGTO_CACHE[currentCod])PGTO_CACHE[currentCod]=[];
     PGTO_CACHE[currentCod].unshift({id:res[0].id,valor:val,data:dtFmt,obs});
     // Recalculate total received and update DB + Supabase
@@ -1515,9 +1587,9 @@ async function salvarPgto(){
     const allArr=[DB.ativo,DB.acordos,DB.pagos,DB.arquivados];
     for(const arr of allArr){
       const proc=arr.find(d=>d.cod===currentCod);
-      if(proc){ proc.valorRecebido=totalRec; proc.dataPagamento=dtFmt; break; }
+      if(proc){ proc.valorRecebido=totalRec; proc.dataPagamento=dtISO; break; }
     }
-    await apiCall("PUT","/api/processos/"+encodeURIComponent(currentCod),{valor_recebido:totalRec,data_pagamento:dtFmt});
+    await apiCall("PUT","/api/processos/"+encodeURIComponent(currentCod),{valor_recebido:totalRec,data_pagamento:dtISO});
     const d=[...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados].map(x=>getClient(x)).find(x=>x.cod===currentCod);
     if(d)renderModalBody(d);
     renderPagos();
@@ -1550,8 +1622,9 @@ async function salvarCusta(){
   const dt=document.getElementById("custa-data").value;
   if(!val||val<=0||!desc){showToast("Informe descricao e valor");return;}
   const dtFmt=dt?new Date(dt+"T12:00").toLocaleDateString("pt-BR"):new Date().toLocaleDateString("pt-BR");
+  const dtISO=dt?dt:new Date().toISOString().slice(0,10);
   try{
-    const res=await apiCall("POST","/api/custas",{processo_cod:currentCod,descricao:desc,valor:val,data_custa:dtFmt});
+    const res=await apiCall("POST","/api/custas",{processo_cod:currentCod,descricao:desc,valor:val,data_custa:dtISO});
     if(!CUSTA_CACHE[currentCod])CUSTA_CACHE[currentCod]=[];
     CUSTA_CACHE[currentCod].unshift({id:res[0].id,descricao:desc,valor:val,data:dtFmt});
     // Recalculate total gastos and sync to DB
@@ -1605,8 +1678,6 @@ async function salvarNovoProcesso(){
   const cod=document.getElementById("np-cod").value.trim();
   const valor=parseFloat(document.getElementById("np-valor").value)||0;
   if(!nome||!cod){showToast("Preencha Nome e Cod. Leo");return;}
-  const allCods=[...DB.ativo,...DB.acordos,...DB.pagos,...DB.arquivados].map(d=>d.cod);
-  if(allCods.includes(cod)){showToast("Cod. Leo ja existe");return;}
   const novo={cod,nome,cliente:document.getElementById("np-cliente").value.trim()||nome,ano:document.getElementById("np-ano").value||new Date().getFullYear().toString(),valor,gastos:0,fase:document.getElementById("np-fase").value.trim(),regiao:(document.getElementById("np-regiao").value.trim()||"").toUpperCase(),aba:"ATIVO",valor_negociado:0,inadimplente:false};
   try{await apiCall("POST","/api/processos",novo);
   DB.ativo.push({...novo,valorNegociado:0,valorRecebido:0,motivo:"",parcelas:"",dataAcordo:"",dataPagamento:"",situacaoAtual:""});
@@ -1662,6 +1733,7 @@ async function iniciar(){
   window.addEventListener("DOMContentLoaded",()=>{ goView("painel"); iniciar(); });
 })();
 
+
 </script>
-</body>
-</html>
+
+</body></html>
