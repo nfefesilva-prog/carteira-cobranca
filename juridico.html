@@ -1285,7 +1285,20 @@ async function tGet(t){
   const d = await r.json();
   return Array.isArray(d) ? d : [];
 }
+// Colunas que existem nas tabelas jur_* do D1 (qualquer outro campo é descartado)
+const JCOLS = {
+  processos:["_uid","cod","nome","cliente","ano","valor","gastos","fase","regiao","aba","motivo","valor_negociado","parcelas","data_acordo","valor_recebido","data_pagamento","situacao_atual","inadimplente","created_at"],
+  historico:["_uid","processo_cod","texto","responsavel","created_at"],
+  pagamentos:["_uid","processo_cod","valor","data_pgto","obs","created_at"],
+  custas:["_uid","processo_cod","descricao","valor","data_custa","created_at"]
+};
+function limpar(t,o){
+  const r={};
+  for(const k of JCOLS[t]){ if(o[k]===undefined) continue; r[k]=(typeof o[k]==="boolean")?(o[k]?1:0):o[k]; }
+  return r;
+}
 async function tSave(t,o){
+  o = limpar(t,o);
   const r = await fetch(`${JAPI}/api/${JT[t]}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
   if(!r.ok) throw new Error(`Falha ao salvar em ${JT[t]} (${r.status})`);
   RAW[t][o._uid]=o;
@@ -1377,7 +1390,7 @@ async function migrarSupabase(){
   }catch(e){ box.className="mig-box erro"; box.innerHTML=`<strong>Falha na migração:</strong> ${e.message}`; }
 }
 
-function mapP(p){return{cod:p.cod,nome:p.nome,cliente:p.cliente||p.nome,ano:p.ano||"",valor:p.valor||0,gastos:p.gastos||0,fase:p.fase||"",regiao:p.regiao||"",aba:p.aba,motivo:p.motivo||"",valorNegociado:p.valor_negociado||0,parcelas:p.parcelas||"",dataAcordo:p.data_acordo||"",valorRecebido:p.valor_recebido||0,dataPagamento:p.data_pagamento||"",situacaoAtual:p.situacao_atual||"",inadimplente:p.inadimplente||false};}
+function mapP(p){return{cod:p.cod,nome:p.nome,cliente:p.cliente||p.nome,ano:p.ano||"",valor:p.valor||0,gastos:p.gastos||0,fase:p.fase||"",regiao:p.regiao||"",aba:p.aba,motivo:p.motivo||"",valorNegociado:p.valor_negociado||0,parcelas:p.parcelas||"",dataAcordo:p.data_acordo||"",valorRecebido:p.valor_recebido||0,dataPagamento:p.data_pagamento||"",situacaoAtual:p.situacao_atual||"",inadimplente:!!p.inadimplente};}
 function getHist(cod){return HIST_CACHE[cod]||[];}
 function getCustas(cod){return CUSTA_CACHE[cod]||[];}
 function getPgtos(cod){return PGTO_CACHE[cod]||[];}
