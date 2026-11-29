@@ -804,7 +804,7 @@ async function initApp(){
   document.getElementById('sb-role').textContent=u.role==='admin'?'Administrador':u.role==='cobradora'?'Cobradora':'Editor';
   document.getElementById('sb-avatar').textContent=u.nome[0].toUpperCase();
   document.getElementById('crm-badge-user').textContent=u.nome+(u.role==='admin'?' (Admin)':u.role==='editor'?' (Supervisor)':'');
-  const podeJur=['nara','bruna','kelly','paulo'].includes(u.nome.toLowerCase());
+  const podeJur=['nara','kelly','paulo'].includes(u.nome.toLowerCase());
   document.getElementById('nav-juridico').style.display=podeJur?'':'none';
   document.getElementById('sb-sec-jur').style.display=podeJur?'':'none';
   const isCob=u.role==='cobradora';
