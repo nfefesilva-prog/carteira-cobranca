@@ -289,7 +289,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:var(--texto);
 .content{padding:0}
 .main{margin:0}
 /* cabeçalho: abas em chips */
-.jhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .tab-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--borda);font-size:12.5px;font-weight:600;color:var(--cinza);cursor:pointer;transition:.18s;box-shadow:0 1px 3px #0000000a;user-select:none}
 .chip:hover{border-color:#27ae60;color:var(--texto);transform:translateY(-1px)}
@@ -365,17 +365,13 @@ td{padding:10px 12px;font-size:13px}
 <body>
 <div id="app" style="display:flex;width:100%;min-height:100vh;flex-direction:column">
 <div class="jhead">
-  <div>
-    <div class="tab-chips" id="chips-grupos"></div>
-    <div class="tab-chips" id="chips-views"></div>
-  </div>
+  <div class="page-header"><h2 id="view-title">Painel jurídico</h2><div class="page-sub" id="view-sub"></div></div>
   <div class="jacoes">
     <button id="btn-fix-datas" class="btn btn-outline" style="border-color:#d97706;color:#d97706" onclick="fixTodasDatas()">🔧 Corrigir Datas</button>
     <button class="btn btn-primary" onclick="novoProcesso()">＋ Novo Processo</button>
     <button class="btn btn-outline" onclick="openRelatorio()">📄 Gerar Relatório</button>
   </div>
 </div>
-<div class="page-header"><h2 id="view-title">Painel</h2><div class="page-sub" id="view-sub"></div></div>
 <div class="page-divider"></div>
 <div class="main">
 
@@ -1326,6 +1322,7 @@ function contaView(v){
   return n?n.length:null;
 }
 function renderChips(){
+  if(!document.getElementById("chips-grupos")) return;
   const g = grupoDe(VIEW_ATUAL);
   document.getElementById('chips-grupos').innerHTML = Object.keys(GRUPOS).map(k=>
     `<span class="chip grupo${k===g?' on':''}" onclick="goView('${GRUPOS[k].views[0][0]}')">${GRUPOS[k].icon} ${GRUPOS[k].label}</span>`).join('');
@@ -1501,6 +1498,7 @@ async function loadAllData() {
   for(const p of pagamentos){const c=p.processo_cod;if(!PGTO_CACHE[c])PGTO_CACHE[c]=[];PGTO_CACHE[c].push({id:p.id,valor:p.valor,data:p.data_pgto,obs:p.obs});}
   for(const cu of custas){const c=cu.processo_cod;if(!CUSTA_CACHE[c])CUSTA_CACHE[c]=[];CUSTA_CACHE[c].push({id:cu.id,descricao:cu.descricao,valor:cu.valor,data:cu.data_custa});}
   renderKPIs(); populateFilters(); renderChips(); setTimeout(renderPrestacao,100);
+  try{ goView(VIEW_ATUAL); }catch(e){}
   return processos.length;
 }
 function fmtDataBR(s){ s=fixDate(s||''); return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):(s||'—'); }
@@ -1730,7 +1728,7 @@ async function iniciar(){
   if(!u){ document.body.innerHTML='<div style="padding:40px;font-family:sans-serif">Sessão não encontrada. Entre pela Carteira de Cobrança.</div>'; return; }
   SESSION={nome:u.nome,role:u.role};
   if(SESSION.role!=="admin") document.querySelectorAll(".admin-only").forEach(el=>el.style.display="none");
-  window.addEventListener("DOMContentLoaded",()=>{ goView("painel"); iniciar(); });
+  window.addEventListener("DOMContentLoaded",()=>{ goView(VIEW_INFO[location.hash.slice(1)]?location.hash.slice(1):"painel"); iniciar(); });
 })();
 
 
