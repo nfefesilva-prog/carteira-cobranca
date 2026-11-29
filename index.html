@@ -926,6 +926,32 @@ body.jur{background:var(--bg)!important}
   .page-header h2{font-size:22px!important}
 }
 
+
+/* ---------- 15. RESUMO DOS MÓDULOS (plano, valores maiores) ---------- */
+.card-row[id^="cards-"]{gap:6px 30px;margin-bottom:16px}
+.card-row[id^="cards-"] .kcard{background:transparent!important;border:none!important;box-shadow:none!important;transform:none!important;padding:4px 22px 4px 0!important;min-width:140px;flex:0 1 auto}
+.card-row[id^="cards-"] .kcard:hover{transform:none!important;box-shadow:none!important;border:none!important}
+.card-row[id^="cards-"] .kcard .klabel,.card-row[id^="cards-"] .kcard.accent .klabel,.card-row[id^="cards-"] .kcard.green .klabel{color:var(--muted)!important;font-size:11.5px!important;letter-spacing:.5px}
+.card-row[id^="cards-"] .kcard .kvalue,.card-row[id^="cards-"] .kcard.accent .kvalue,.card-row[id^="cards-"] .kcard.green .kvalue{color:var(--ink)!important;font-size:30px!important;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+.card-row[id^="cards-"] .kcard .kvalue span{font-size:13px!important}
+.card-row[id^="cards-"] .kcard.accent .kvalue::before{font-size:14px!important}
+.card-row[id^="cards-"] .kcard.green .kvalue::before{font-size:14px!important}
+
+/* ---------- 16. Importar / Exportar no canto direito do título ---------- */
+.panel>.page-header[data-acoes]{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ph-acoes{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.ph-acoes>span{display:none}
+.ph-acoes .btn{padding:7px 12px!important;font-size:12px!important}
+
+/* ---------- 17. Prévia do relatório de cobrança ---------- */
+.rel-prev-modal{max-width:920px!important;width:95%!important;padding:0!important;overflow:hidden;display:flex;flex-direction:column;max-height:92vh}
+.rel-prev-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff;flex-shrink:0}
+.rel-prev-bar h2{margin:0!important;border:none!important;padding:0!important;font-size:16px!important}
+.rel-prev-acts{display:flex;gap:8px}
+.rel-prev-body{padding:20px;overflow:auto;background:#EEF2F5}
+.rel-prev-body .rp-page{background:#fff;padding:22px 26px;border-radius:10px;box-shadow:var(--sh);margin-bottom:16px;page-break-after:auto}
+
+.mini-aging{display:none!important}
 </style>
 </head>
 <body>
@@ -2748,9 +2774,8 @@ function enhanceTabela(type){
     const ab=base.filter(r=>rAberto(type,r)&&r.venc);
     const tot=MINI_FAIXAS.map(f=>{const it=ab.filter(r=>f.t(diasAtrasoBruto(r.venc)));return{...f,v:it.reduce((s,r)=>s+(parseFloat(r.valor)||0),0),n:it.length};});
     const soma=tot.reduce((s,f)=>s+f.v,0),sel=FAIXA_TAB[type]||'';
-    ag.innerHTML=soma===0?'':`<div class="ma-top"><b style="color:var(--text)">Atraso do que está em aberto</b><span>${fmtR(soma)}${sel?' · <a href="#" onclick="setFaixaTab(\''+type+'\',\''+sel+'\');return false" style="color:#2563eb">limpar faixa</a>':' · clique numa faixa para filtrar'}</span></div>
-      <div class="ma-bar">${tot.filter(f=>f.v>0).map(f=>`<div class="ma-seg ${sel&&sel!==f.k?'dim':''}" title="${f.l}: ${fmtR(f.v)} (${f.n})" onclick="setFaixaTab('${type}','${f.k}')" style="flex:${f.v};background:${f.c}"></div>`).join('')}</div>
-      <div class="ma-leg">${tot.map(f=>`<span class="${sel===f.k?'on':''}" onclick="setFaixaTab('${type}','${f.k}')"><i style="background:${f.c}"></i>${f.l} · <b>${fmtR(f.v)}</b> (${f.n})</span>`).join('')}</div>`;
+    ag.innerHTML=''; // faixa de atraso removida do Resumo (pedido): não aparece mais em Boleto/Cheque
+
   }
   // clique na linha abre a ficha
   const tbody=document.querySelector('#tbl-'+type+' tbody');
@@ -3120,12 +3145,12 @@ function renderCRM(){
       if(isAdmin)btnHtml+=`<button class="btn btn-danger btn-sm" onclick="deleteCobranca('${r._uid}')">✕</button>`;
       return`<tr>${cells}<td style="white-space:nowrap;display:flex;gap:4px;padding:8px 12px">${btnHtml}</td></tr>`;
     }).join('');
-  const tot=data.length,pago=data.filter(r=>r.status==='PAGO').length,prom=data.filter(r=>r.status==='PROMETEU PAGAR').length,sem=data.filter(r=>r.status==='SEM CONTATO').length,vtot=data.reduce((s,r)=>s+parseFloat(r.valor||0),0);
+  const tot=data.length,pago=data.filter(r=>r.status==='PAGO').length,prom=data.filter(r=>r.status==='PROMETEU PAGAR').length,sem=data.filter(r=>['SEM CONTATO','NÃO ATENDEU'].includes((r.status||'').toUpperCase())).length,vtot=data.reduce((s,r)=>s+parseFloat(r.valor||0),0);
   document.getElementById('cards-crm').innerHTML=`
     <div class="kcard"><div class="klabel">Acionamentos</div><div class="kvalue">${tot}</div></div>
     <div class="kcard green"><div class="klabel">Pagos</div><div class="kvalue">${pago}</div></div>
     <div class="kcard"><div class="klabel">Prometeram Pagar</div><div class="kvalue">${prom}</div></div>
-    <div class="kcard accent"><div class="klabel">Sem Contato</div><div class="kvalue">${sem}</div></div>
+    <div class="kcard accent"><div class="klabel">Não atendeu / Sem contato</div><div class="kvalue">${sem}</div></div>
     <div class="kcard"><div class="klabel">Valor Cobrado</div><div class="kvalue" style="font-size:15px">${fmtR(vtot)}</div></div>
   `;
 }
@@ -3337,12 +3362,15 @@ function renderListaGerada(){
   const totalPend=pendentes.reduce((s,r)=>s+r.valor,0);
   const clientesUnicos=new Set(listaGerada.map(r=>normNome(r.cliente))).size;
   const clientesPendentes=new Set(pendentes.map(r=>normNome(r.cliente))).size;
-  const clientesAcionados=clientesUnicos-clientesPendentes;
+  // acionado = teve qualquer acionamento hoje, inclusive "não atendeu / sem contato"
+  const acionadosSet=new Set([...atendidosHoje,...naoAtendeuHoje]);
+  const clientesAcionados=new Set(listaGerada.map(r=>normNome(r.cliente)).filter(c=>acionadosSet.has(c))).size;
+  const clientesNaoAtendeu=new Set(listaGerada.map(r=>normNome(r.cliente)).filter(c=>naoAtendeuHoje.has(c)&&!atendidosHoje.has(c))).size;
   document.getElementById('gen-resultado').innerHTML=listaGerada.length===0
     ?'<span style="color:#dc2626">Nenhum cliente encontrado.</span>'
     :`<b style="color:#166534">${clientesUnicos} cliente${clientesUnicos>1?'s':''}</b> — Total: <b>${fmtR(total)}</b> &nbsp;|&nbsp; `+
      `<b style="color:#b45309">Pendentes: ${clientesPendentes}</b> (${fmtR(totalPend)}) &nbsp;|&nbsp; `+
-     `<b style="color:#166534">Acionados hoje: ${clientesAcionados}</b>`;
+     `<b style="color:#166534">Acionados hoje: ${clientesAcionados}</b>${clientesNaoAtendeu?` <span style="color:#b45309">(${clientesNaoAtendeu} não atendeu)</span>`:''}`;
   const wrap=document.getElementById('gen-lista-wrap');
   const tbody=document.getElementById('tbody-gen-lista');
   if(!pendentes.length){
@@ -3478,7 +3506,7 @@ function relatorioClienteHTML(nome,idRef){
   const S=k=>linhas.reduce((s,l)=>s+l[k],0);
   const idsMostrar=[...new Set(linhas.map(l=>l.id).filter(Boolean))].join(', ')||(idRef||'—');
   return `<div class="rp-page">
-    <div class="rp-head"><h1>Relatório de Cobrança — Leo Mato Grosso</h1><small>Posição atualizada em ${new Date().toLocaleString('pt-BR')}</small></div>
+    <div class="rp-head"><h1>Relatório de Cobrança — Leo Madeiras Mato Grosso</h1><small>Posição atualizada em ${new Date().toLocaleString('pt-BR')}</small></div>
     <div class="rp-cli"><div class="nome">${esc(nomeCompleto)}</div><div>ID: <b>${esc(idsMostrar)}</b></div></div>
     <table><thead><tr><th>Tipo</th><th>ID</th><th>Ref.</th><th>Vencimento</th><th class="n">Atraso</th><th class="n">Valor original</th><th class="n">Juros</th><th class="n">Valor atualizado</th></tr></thead><tbody>
     ${linhas.length?linhas.map(l=>`<tr><td>${l.tipo}</td><td>${esc(l.id||'—')}</td><td>${esc(l.ref)}</td><td>${l.venc?fmtDate(l.venc):'—'}</td><td class="n">${l.dias?l.dias+'d':'—'}</td><td class="n">${fmtR(l.valor)}</td><td class="n">${l.jur?fmtR(l.jur):'—'}</td><td class="n"><b>${fmtR(l.total)}</b></td></tr>`).join(''):'<tr><td colspan="8" style="text-align:center">Nenhum título em aberto para este cliente.</td></tr>'}
@@ -3492,7 +3520,27 @@ function printClientes(items){
   const seen=new Set(),pages=[];
   (items||[]).forEach(it=>{if(!it||!it.nome)return;const k=it.nome.trim().toUpperCase();if(seen.has(k))return;seen.add(k);pages.push(relatorioClienteHTML(it.nome,it.id));});
   if(!pages.length){alert('Informe o cliente.');return;}
-  document.getElementById('print-area').innerHTML=pages.join('');
+  abrirPreviaRelatorio(pages.join(''));
+}
+// 1º abre o relatório na tela; só ao clicar em "Salvar / Imprimir" abre a janela de salvar/imprimir
+let _prevRelHTML='';
+function abrirPreviaRelatorio(html){
+  _prevRelHTML=html;
+  let bg=document.getElementById('modal-rel-prev');
+  if(!bg){
+    bg=document.createElement('div');bg.className='modal-bg';bg.id='modal-rel-prev';
+    bg.innerHTML='<div class="modal rel-prev-modal"><div class="rel-prev-bar"><h2>Relatório de Cobrança</h2><div class="rel-prev-acts"><button type="button" class="btn btn-primary" onclick="imprimirPreviaRelatorio()">🖨️ Salvar / Imprimir</button><button type="button" class="btn btn-outline" onclick="fecharPreviaRelatorio()">Fechar</button></div></div><div id="rel-prev-body" class="rel-prev-body"></div></div>';
+    bg.addEventListener('click',e=>{if(e.target===bg)fecharPreviaRelatorio();});
+    document.body.appendChild(bg);
+  }
+  document.getElementById('rel-prev-body').innerHTML=html;
+  bg.classList.add('open');
+}
+function fecharPreviaRelatorio(){const bg=document.getElementById('modal-rel-prev');if(bg)bg.classList.remove('open');}
+function imprimirPreviaRelatorio(){
+  const pa=document.getElementById('print-area');pa.innerHTML=_prevRelHTML;
+  const limpar=()=>{pa.innerHTML='';window.removeEventListener('afterprint',limpar);};
+  window.addEventListener('afterprint',limpar);
   setTimeout(()=>window.print(),80);
 }
 function printSelecionados(){
@@ -3551,14 +3599,14 @@ function renderRelatorioDiario(){
   const total=acs.length;
   const pagos=acs.filter(r=>(r.status||'').toUpperCase()==='PAGO').length;
   const prom=acs.filter(r=>(r.status||'').toUpperCase()==='PROMETEU PAGAR').length;
-  const semContato=acs.filter(r=>(r.status||'').toUpperCase()==='SEM CONTATO').length;
+  const semContato=acs.filter(r=>['SEM CONTATO','NÃO ATENDEU'].includes((r.status||'').toUpperCase())).length;
   const recusou=acs.filter(r=>(r.status||'').toUpperCase()==='RECUSOU').length;
   const vPago=acs.filter(r=>(r.status||'').toUpperCase()==='PAGO').reduce((s,r)=>s+parseFloat(r.vpromessa||r.valor||0),0);
   document.getElementById('rel-diario-cards').innerHTML=`
     <div class="kcard"><div class="klabel">Acionados</div><div class="kvalue">${total}</div></div>
     <div class="kcard green"><div class="klabel">Pagos</div><div class="kvalue">${pagos}<span style="font-size:12px;margin-left:6px">${fmtR(vPago)}</span></div></div>
     <div class="kcard"><div class="klabel">Prometeram Pagar</div><div class="kvalue">${prom}</div></div>
-    <div class="kcard accent"><div class="klabel">Sem Contato</div><div class="kvalue">${semContato}</div></div>
+    <div class="kcard accent"><div class="klabel">Não atendeu / Sem contato</div><div class="kvalue">${semContato}</div></div>
     <div class="kcard accent"><div class="klabel">Recusou</div><div class="kvalue">${recusou}</div></div>
   `;
 }
@@ -5345,8 +5393,11 @@ const GF_KEY='leoFiltrosGlobais_v1';
 const GF_PADRAO={ano:'',mes:'',tipo:'',faixa:'',resp:'',de:'',ate:''};
 const GF_TIPOS=[['boleto','Boleto'],['cheque','Cheque'],['caderneta','Caderneta'],['renegociacao','Renegociação'],['chargeback','Chargeback']];
 let _gf=null,_abaAtual='gestao';
-function gfGet(){if(!_gf){_gf={...GF_PADRAO};try{localStorage.removeItem(GF_KEY);}catch(e){}}return _gf;}
-function gfSet(p){_gf={...gfGet(),...p};}
+// Ano/Mês escolhidos na Visão Geral valem SÓ para a Visão Geral; nas outras abas o filtro de ano/mês vem vazio
+let _gsF={ano:'',mes:''};
+function gfBase(){if(!_gf){_gf={...GF_PADRAO};try{localStorage.removeItem(GF_KEY);}catch(e){}}return _gf;}
+function gfGet(){const b=gfBase();return _abaAtual==='gestao'?{...b,ano:_gsF.ano,mes:_gsF.mes}:{...b,ano:'',mes:''};}
+function gfSet(p){const q={...p};if('ano' in q){_gsF.ano=q.ano;delete q.ano;}if('mes' in q){_gsF.mes=q.mes;delete q.mes;}_gf={...gfBase(),...q};}
 // ano do título (campo ano ou ano do vencimento) contra o filtro: '' = todos · cobranca = a partir do ano de corte · fora = antes do corte · 2024… = ano exato
 function gfAnoOk(ano,venc){
   const G=gfGet().ano;if(!G)return true;
@@ -5536,6 +5587,7 @@ function gsRenderEvolucao(){
 // ===== POR COBRADORA =====
 function gsRenderCobradoras(){
   const el=document.getElementById('gs-cobradoras');if(!el)return;
+  el.innerHTML='';el.style.display='none';return; // bloco "Por cobradora" removido da Visão Geral (pedido)
   const fx=scFaixas(),pe=gsPeriodo(),itens=gsPagos({semAno:true}).filter(x=>x.dtpag>=pe.ini&&x.dtpag<=pe.fim);
   const base=(_scBaseResp||[]).filter(t=>t.dias>0),S=a=>a.reduce((s,x)=>s+x.v,0);
   const lc=getCobradoras().map(n=>{
@@ -5577,6 +5629,23 @@ gfRenderTopo();
 
 
 temaIniciar();
+// Importar/Exportar/Baixa/Novo: sobem para o canto direito do título, compactos (como o botão Filtros)
+function reposicionaAcoes(){
+  document.querySelectorAll('.panel').forEach(pn=>{
+    const ph=pn.querySelector(':scope > .page-header'),ib=pn.querySelector(':scope > .import-box');
+    if(!ph||!ib||ph.dataset.acoes)return;
+    ph.dataset.acoes='1';
+    const tt=document.createElement('div');tt.className='ph-tt';while(ph.firstChild)tt.appendChild(ph.firstChild);ph.appendChild(tt);
+    ib.classList.add('ph-acoes');
+    ib.querySelectorAll('button').forEach(b=>{
+      const oc=b.getAttribute('onclick')||'';
+      if(/imp-|exportExcel|openBaixaModal/.test(oc)){b.classList.remove('btn-primary');b.classList.add('btn-outline');}
+      b.classList.add('btn-sm');
+    });
+    ph.appendChild(ib);
+  });
+}
+reposicionaAcoes();
 // AUTO LOGIN se sessão existir
 (function(){const s=sessionStorage.getItem('leoUser');if(s){try{currentUser=JSON.parse(s);initApp().catch(console.error);}catch(e){}}})();
 </script>

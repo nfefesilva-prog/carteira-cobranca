@@ -240,3 +240,29 @@ body.jur{background:var(--bg)!important}
   .hdr-tt b{font-size:15px;white-space:nowrap}.hdr-tt span{display:none}
   .page-header h2{font-size:22px!important}
 }
+
+/* ---------- 15. RESUMO DOS MÓDULOS (plano, valores maiores) ---------- */
+.card-row[id^="cards-"]{gap:6px 30px;margin-bottom:16px}
+.card-row[id^="cards-"] .kcard{background:transparent!important;border:none!important;box-shadow:none!important;transform:none!important;padding:4px 22px 4px 0!important;min-width:140px;flex:0 1 auto}
+.card-row[id^="cards-"] .kcard:hover{transform:none!important;box-shadow:none!important;border:none!important}
+.card-row[id^="cards-"] .kcard .klabel,.card-row[id^="cards-"] .kcard.accent .klabel,.card-row[id^="cards-"] .kcard.green .klabel{color:var(--muted)!important;font-size:11.5px!important;letter-spacing:.5px}
+.card-row[id^="cards-"] .kcard .kvalue,.card-row[id^="cards-"] .kcard.accent .kvalue,.card-row[id^="cards-"] .kcard.green .kvalue{color:var(--ink)!important;font-size:30px!important;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+.card-row[id^="cards-"] .kcard .kvalue span{font-size:13px!important}
+.card-row[id^="cards-"] .kcard.accent .kvalue::before{font-size:14px!important}
+.card-row[id^="cards-"] .kcard.green .kvalue::before{font-size:14px!important}
+
+/* ---------- 16. Importar / Exportar no canto direito do título ---------- */
+.panel>.page-header[data-acoes]{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ph-acoes{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.ph-acoes>span{display:none}
+.ph-acoes .btn{padding:7px 12px!important;font-size:12px!important}
+
+/* ---------- 17. Prévia do relatório de cobrança ---------- */
+.rel-prev-modal{max-width:920px!important;width:95%!important;padding:0!important;overflow:hidden;display:flex;flex-direction:column;max-height:92vh}
+.rel-prev-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff;flex-shrink:0}
+.rel-prev-bar h2{margin:0!important;border:none!important;padding:0!important;font-size:16px!important}
+.rel-prev-acts{display:flex;gap:8px}
+.rel-prev-body{padding:20px;overflow:auto;background:#EEF2F5}
+.rel-prev-body .rp-page{background:#fff;padding:22px 26px;border-radius:10px;box-shadow:var(--sh);margin-bottom:16px;page-break-after:auto}
+
+.mini-aging{display:none!important}
