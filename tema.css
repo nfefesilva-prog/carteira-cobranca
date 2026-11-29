@@ -1,0 +1,242 @@
+/* =====================================================================
+   TEMA GLOBAL — Gestão de Carteira · Leo Madeiras Mato Grosso
+   ---------------------------------------------------------------------
+   Este arquivo é a identidade visual de TODO o sistema (carteira e
+   jurídico). Para trocar cores, fonte ou arredondamento, altere só o
+   bloco "1. TOKENS" abaixo. Nenhuma tela precisa ser editada.
+   ===================================================================== */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  /* degradê da marca */
+  --brand-1:#043E50;   /* azul oceânico escuro */
+  --brand-2:#007E80;   /* turquesa */
+  --brand-3:#009B79;   /* verde oceânico */
+  --brand-4:#00C853;   /* verde vivo */
+  --grad:linear-gradient(120deg,var(--brand-1) 0%,var(--brand-2) 45%,var(--brand-3) 75%,var(--brand-4) 100%);
+
+  /* interface */
+  --primary:var(--brand-2);
+  --primary-dark:#006466;
+  --primary-soft:#E4F3F2;
+  --bg:#F3F6F8;                 /* cinza gelo */
+  --surface:#FFFFFF;
+  --ink:#0E1D26;
+  --muted:#64748B;
+  --line:#E2E9EE;
+
+  /* forma */
+  --r:16px; --r-sm:10px; --r-pill:999px;
+  --sh:0 1px 2px rgba(4,62,80,.06),0 4px 14px rgba(4,62,80,.06);
+  --sh-lg:0 18px 44px rgba(4,62,80,.22);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.3,1);
+
+  /* ---- variáveis antigas do sistema, apontadas para o tema novo ---- */
+  --sidebar:var(--brand-1);     --sidebar2:#0A566B;
+  --accent:var(--brand-4);      --accent2:#00A844;
+  --lime:var(--brand-4);        --lime-dark:var(--brand-3);
+  --green-mid:var(--primary-dark); --green-light:var(--brand-3);
+  --body-bg:var(--bg);          --card-bg:var(--surface);
+  --border:var(--line);         --text:var(--ink);  --text2:var(--muted);
+  /* jurídico */
+  --verde-escuro:var(--brand-1); --verde-lima:var(--brand-2); --verde-lima-claro:var(--primary-soft);
+  --verde-borda:#BFE0DE; --amarelo-leo:var(--brand-4); --card:var(--surface);
+  --borda:var(--line); --texto:var(--ink); --subtexto:var(--muted); --cinza:var(--muted);
+  --azul:#2F80C2; --vermelho:#C0353F; --shadow:var(--sh);
+}
+
+/* ---------- 2. BASE ---------- */
+body{font-family:var(--font)!important;background:var(--bg)!important;color:var(--ink);-webkit-font-smoothing:antialiased}
+input,select,textarea,button{font-family:inherit}
+svg.lc{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-.18em}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#C9D6DD;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#A9BCC6}
+@keyframes tmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel.active{animation:tmRise .4s var(--ease) both}
+
+/* ---------- 3. LOGIN ---------- */
+#login-screen{background:var(--grad)!important;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+#login-screen::before,#login-screen::after{content:"";position:absolute;border-radius:50%;border:44px solid rgba(255,255,255,.06);pointer-events:none}
+#login-screen::before{width:520px;height:520px;right:-140px;top:-160px}
+#login-screen::after{width:380px;height:380px;left:-120px;bottom:-140px}
+.login-logo{width:min(380px,80vw);filter:drop-shadow(0 6px 18px rgba(0,0,0,.18));animation:tmRise .7s var(--ease) both}
+.login-card{border-radius:20px!important;box-shadow:var(--sh-lg)!important;min-width:0!important;width:min(400px,92vw);padding:30px!important;text-align:left!important;position:relative;z-index:1;animation:tmRise .7s .08s var(--ease) both}
+.login-card h2{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:0!important;text-align:left}
+.login-card p{margin-bottom:18px!important;text-align:left}
+.login-field{border-radius:var(--r-sm)!important;border-width:1.5px!important}
+.login-field:focus{border-color:var(--primary)!important;box-shadow:0 0 0 4px rgba(0,126,128,.14)!important}
+.login-btn{background:var(--primary)!important;color:#fff!important;border-radius:var(--r-sm)!important;letter-spacing:0!important;font-weight:700;transition:.15s}
+.login-btn:hover{background:var(--primary-dark)!important;box-shadow:0 6px 16px rgba(0,126,128,.32)}
+.login-hint{text-align:left}
+
+/* ---------- 4. CABEÇALHO + MENU SUPERIOR ---------- */
+.hdr{background:var(--grad);color:#fff;padding:0 28px;height:76px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;flex-shrink:0}
+.hdr::after{content:"";position:absolute;right:-90px;top:-130px;width:320px;height:320px;border-radius:50%;border:38px solid rgba(255,255,255,.07);pointer-events:none}
+.hdr-emb{height:46px;width:auto;flex-shrink:0}
+.hdr-tt{display:flex;flex-direction:column;line-height:1.15}
+.hdr-tt b{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.hdr-tt span{font-size:10px;letter-spacing:2.2px;font-weight:600;opacity:.82;margin-top:3px}
+.hdr-sp{flex:1}
+.hdr-date{font-size:12px;opacity:.85;white-space:nowrap}
+.hdr-emp{font-size:10.5px;letter-spacing:1.6px;font-weight:700;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.hdr-user{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.hdr .user-avatar{background:#fff;color:var(--brand-2);width:36px;height:36px;font-weight:800}
+.hdr-uinfo{display:flex;flex-direction:column;line-height:1.2}
+.hdr .user-name{color:#fff;font-size:13px;font-weight:700}
+.hdr .user-role{color:rgba(255,255,255,.8);font-size:11px}
+.btn-glass{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-sm);padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.18s}
+.btn-glass:hover{background:rgba(255,255,255,.28)}
+.burger{display:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:var(--r-sm);padding:8px 10px;font-size:18px;cursor:pointer}
+
+.menubar{background:var(--surface);border-bottom:1px solid var(--line);padding:0 20px;position:relative;z-index:100;box-shadow:0 2px 10px rgba(4,62,80,.04);flex-shrink:0}
+.nb-menu{display:flex;gap:4px;align-items:center;min-height:56px}
+.nb-grupo{position:relative}
+.nb-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:none;background:transparent;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;color:#334155;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.nb-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.nb-btn .cv{font-size:12px;opacity:.55;transition:transform .25s var(--ease)}
+.nb-grupo.aberto .nb-btn{background:var(--primary-soft);color:var(--primary)}
+.nb-grupo.aberto .nb-btn .cv{transform:rotate(180deg)}
+.nb-grupo.ativo .nb-btn{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(0,126,128,.28)}
+.nb-grupo.ativo .nb-btn:hover{background:var(--primary-dark)}
+.nb-drop{display:block!important;position:absolute;top:calc(100% + 8px);left:0;min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:6px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top left;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;animation:none!important}
+.nb-grupo.aberto .nb-drop{opacity:1;visibility:visible;transform:none}
+.nb-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:500;color:#1f2f3a;cursor:pointer;text-align:left;transition:background .15s,color .15s,padding-left .2s var(--ease)}
+.nb-item .lc{font-size:16px;color:var(--primary);transition:color .15s}
+.nb-item:hover{background:var(--primary-soft);color:var(--primary);padding-left:16px}
+.nb-item.atual{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.nb-item.atual:hover{color:var(--primary)}
+.topbar{display:none!important}
+.content{padding:24px 28px 40px!important}
+
+/* ---------- 5. TÍTULOS ---------- */
+.page-header h2{font-size:26px!important;font-weight:800!important;letter-spacing:-.5px;color:var(--ink)}
+.page-header .page-sub{color:var(--muted)}
+.page-divider{background:linear-gradient(90deg,var(--brand-3),transparent)!important;height:2px;border-radius:2px}
+
+/* ---------- 6. BOTÕES ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px!important;border:1.5px solid transparent!important;border-radius:var(--r-sm)!important;font-size:12.5px!important;font-weight:600!important;cursor:pointer;transition:transform .15s var(--ease),box-shadow .15s,background .15s,color .15s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary)!important;color:#fff!important}
+.btn-primary:hover{background:var(--primary-dark)!important;box-shadow:0 6px 16px rgba(0,126,128,.32);transform:translateY(-1px)}
+.btn-outline{background:#fff!important;color:var(--primary)!important;border-color:var(--line)!important}
+.btn-outline:hover{border-color:var(--primary)!important;background:var(--primary-soft)!important}
+.btn-danger{background:#FDE8EA!important;color:#B4232E!important}
+.btn-danger:hover{background:#FAD0D4!important}
+.btn-success{background:#E3F6EC!important;color:#0B7D45!important}
+.btn-success:hover{background:#C9EEDA!important}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)!important}
+.btn-ghost:hover{background:var(--primary-soft);color:var(--primary)}
+.btn-sm{padding:6px 11px!important;font-size:11.5px!important}
+
+/* ---------- 7. CARDS ---------- */
+.kcard,.dash-hero-card,.dash-block,.gs-card,.reneg-analytics-card,.pc-card,.pc-list,.kpi-card,.fs-card{border-radius:var(--r)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+.kcard:hover,.dash-hero-card:hover,.gs-kpi:hover,.kpi-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(4,62,80,.14)!important;border-color:rgba(0,126,128,.4)!important}
+.kcard.accent{background:var(--brand-1)!important;border-color:var(--brand-1)!important}
+.kcard.accent .kvalue{color:#fff!important}
+.kcard.green{background:var(--brand-3)!important;border-color:var(--brand-3)!important}
+/* degradê só nos cards financeiros principais */
+.dash-hero-card.accent,.gs-total{background:var(--grad)!important;border:none!important;color:#fff}
+.dash-hero-card.accent .dhc-value{color:#fff!important}
+.gs-total:after{background:transparent!important;border:34px solid rgba(255,255,255,.08);width:280px!important;height:280px!important;right:-70px!important;top:-80px!important}
+.gs-pill{background:rgba(255,255,255,.15)!important;border:1px solid rgba(255,255,255,.22);border-radius:14px!important;transition:background .2s,transform .2s var(--ease)}
+.gs-pill:hover{background:rgba(255,255,255,.26)!important;transform:translateY(-2px)}
+.kcard .klabel,.dhc-label{letter-spacing:.5px}
+
+/* ---------- 8. FILTROS, CHIPS, CAMPOS ---------- */
+.toolbar,.import-box,.filters-bar{border-radius:14px!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:var(--sh)}
+.import-box{border-style:solid!important}
+.toolbar select,.toolbar input[type=text],.toolbar input[type=date],.toolbar input[type=number],.fsel,.search-box input,.form-group input,.form-group select,.form-group textarea,.edit-field input,.edit-field select,.edit-field textarea{border:1.5px solid var(--line)!important;border-radius:var(--r-sm)!important;outline:none;transition:border-color .15s,box-shadow .15s}
+.toolbar select:focus,.toolbar input:focus,.fsel:focus,.search-box input:focus,.form-group input:focus,.form-group select:focus,.form-group textarea:focus,.edit-field input:focus,.edit-field select:focus,.edit-field textarea:focus{border-color:var(--primary)!important;box-shadow:0 0 0 4px rgba(0,126,128,.12)}
+.chip{border-radius:var(--r-pill)!important;border:1.5px solid var(--line)!important}
+.chip:hover{border-color:var(--primary)!important;color:var(--primary)!important}
+.chip.on{background:var(--primary)!important;border-color:var(--primary)!important;color:#fff!important}
+.chip.vencido.on{background:#D6454F!important;border-color:#D6454F!important}
+.gs-seg button.on{background:var(--primary)!important;color:#fff!important}
+/* filtros retráteis */
+.fil-toggle{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:7px 13px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--primary);font-size:12px;font-weight:600;cursor:pointer;transition:.18s}
+.fil-toggle:hover{border-color:var(--primary);background:var(--primary-soft)}
+.fil-toggle .cv{transition:transform .25s var(--ease)}
+.fil-toggle.fechado .cv{transform:rotate(-90deg)}
+.toolbar.fcol{max-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-bottom:0!important;border-width:0!important;overflow:hidden;opacity:0}
+.toolbar{transition:max-height .35s var(--ease),padding .35s,margin .35s,opacity .25s;max-height:400px}
+
+/* ---------- 9. TABELAS ---------- */
+.tbl-card,.table-wrap{border-radius:var(--r)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important}
+thead tr{background:#F7FAFB!important;border-bottom:1px solid var(--line)!important}
+thead th{color:var(--muted)!important;font-weight:700;letter-spacing:.6px}
+tbody tr{border-bottom:1px solid #EEF2F5!important;transition:background .12s,box-shadow .12s}
+tbody tr:hover{background:#F2FAF9!important}
+tbody tr.row-click:hover,tbody tr[data-uid]:hover,.table-wrap tbody tr:hover{background:#F2FAF9!important;box-shadow:inset 3px 0 0 var(--primary)!important}
+.v360-table th{background:var(--brand-1)!important}
+.tbl-card thead th{background:#F7FAFB!important}
+th.sortable.sorted .sort-ind{color:var(--primary)!important}
+
+/* ---------- 10. MODAIS ---------- */
+.modal-bg,.overlay{background:rgba(4,30,40,.5)!important;backdrop-filter:blur(2px)}
+.modal{border-radius:18px!important;box-shadow:var(--sh-lg)!important}
+.modal h2{color:var(--ink)!important;border-bottom:2px solid var(--primary)!important}
+.modal-head{border-bottom:2px solid var(--primary)!important}
+.modal-head h2{border:none!important;color:var(--ink)!important;font-family:inherit!important;font-size:17px!important;font-weight:700}
+.rel-cards{background:var(--brand-2)!important}
+
+/* ---------- 11. JURÍDICO (usa as mesmas peças) ---------- */
+body.jur{background:var(--bg)!important}
+.jur #app{padding:24px 28px 40px}
+.jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.jacoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.main{margin:0!important}.jur .content{padding:0!important}
+.kpi-grid{display:flex!important;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.kpi-card{flex:1;min-width:170px;background:#fff;padding:16px 20px;border-top:1px solid var(--line)!important}
+.kpi-card.k-verde,.kpi-card.k-azul,.kpi-card.k-ouro,.kpi-card.k-cinza,.kpi-card.k-verde2{border-top:1px solid var(--line)!important}
+.kpi-card.k-verde{border-left:4px solid var(--brand-3)!important}.kpi-card.k-azul{border-left:4px solid #2F80C2!important}
+.kpi-card.k-ouro{border-left:4px solid #D97706!important}.kpi-card.k-cinza{border-left:4px solid #64748B!important}.kpi-card.k-verde2{border-left:4px solid var(--brand-4)!important}
+.kpi-num{font-size:26px!important;font-weight:800;color:var(--ink)!important}
+.tag{padding:3px 10px!important;border:none!important;font-size:11px}
+.tag-ativo,.tag-pago{background:#E3F6EC!important;color:#0B7D45!important}
+.tag-negociado{background:#E3EFFA!important;color:#1E5C99!important}
+.tag-perda{background:#EEF2F5!important;color:#475569!important}
+.hist-badge{background:#FEF3C7!important;color:#92400E!important}
+.pc-hero{background:var(--grad)!important;border:none!important;border-radius:var(--r)!important}
+.pc-hero h2{color:#fff!important;font-family:inherit!important;font-size:18px!important;font-weight:700}
+.pc-card .pcn{font-family:inherit!important;font-size:24px!important;font-weight:800;color:var(--ink)!important}
+.perdas-hero{border:none!important;border-radius:var(--r)!important;background:linear-gradient(135deg,#334155,#1E293B)!important}
+.perdas-hero h2{font-family:inherit!important;font-size:18px!important;font-weight:700}
+.info-box.hl{background:var(--primary-soft)!important;border-color:#BFE0DE!important}
+.sec-title{color:var(--brand-1)!important}
+.mig-box{background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;padding:16px 20px;margin-bottom:18px;font-size:13px;line-height:1.5}
+.mig-box.erro{background:#FEF2F2;border-color:#FECACA}
+
+/* ---------- 12. RESPONSIVO ---------- */
+@media(max-width:900px){
+  .hdr{padding:0 16px;height:66px}.hdr-emp,.hdr-uinfo,.hdr-date{display:none}.hdr-tt b{font-size:17px}.hdr-tt span{font-size:8.5px;letter-spacing:1.6px}
+  .burger{display:block}
+  .menubar{padding:0}
+  .nb-menu{display:none;flex-direction:column;align-items:stretch;padding:8px 12px 12px;gap:2px}
+  .nb-menu.open{display:flex}
+  .nb-btn{width:100%;justify-content:flex-start}.nb-btn .cv{margin-left:auto}
+  .nb-drop{position:static!important;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding:0 0 0 14px;max-height:0;overflow:hidden;transition:max-height .3s var(--ease);min-width:0}
+  .nb-grupo.aberto .nb-drop{max-height:520px}
+  .content{padding:16px 14px 40px!important}
+}
+
+/* ---------- 13. JURÍDICO: ajustes de estrutura ---------- */
+.jur .page-header{margin:4px 0 14px}
+.jur .page-header .page-sub{font-size:13px;color:var(--muted)}
+.jur button,.jur input,.jur select,.jur textarea{font-family:inherit!important}
+.jur .table-head-bar{background:#fff;padding:12px 16px}
+.jur .table-head-bar h3{font-size:13px;font-weight:700}
+.jur .filters-bar{padding:10px 14px;gap:8px;margin-bottom:14px}
+.jur td{padding:10px 12px}
+.jur thead th{padding:10px 12px}
+.jur .topbar,.jur .sidebar{display:none!important}
+
+/* ---------- 14. contraste dos cards escuros ---------- */
+.kcard.accent .klabel,.kcard.green .klabel{color:rgba(255,255,255,.78)!important}
+.kcard.accent .kmeta,.kcard.green .kmeta{color:rgba(255,255,255,.7)!important}
+.toolbar.fd-bar{background:transparent!important;border:none!important;box-shadow:none!important}
+
+@media(max-width:600px){
+  .hdr{gap:10px}.hdr-emb{height:38px}
+  .hdr-tt b{font-size:15px;white-space:nowrap}.hdr-tt span{display:none}
+  .page-header h2{font-size:22px!important}
+}
