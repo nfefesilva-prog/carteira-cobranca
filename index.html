@@ -3764,7 +3764,8 @@ function renderDashboard(){
   const cad=sumA(DB.caderneta||[],r=>Math.max(0,parseFloat(r.valor||0)-parseFloat(r.vpago||0)));
   const reneg=(DB.renegociacao||[]).filter(okAno).reduce((s,r)=>s+getRenegAbertoEfetivo(r),0);
   const cb=(DB.chargeback||[]).filter(r=>okAno(r)&&(r.status||'').toUpperCase()!=='PAGO').reduce((s,r)=>s+parseFloat(r.taberto||0),0);
-  const total=bol+che+cad+reneg+cb;
+  // Renegociação NÃO entra no total: os boletos/cheques renegociados já estão em Boleto/Cheque (contar de novo duplicaria)
+  const total=bol+che+cad+cb;
   const vencBC=['boleto','cheque'].flatMap(t=>DB[t]||[]).filter(r=>okAno(r)&&aberto(r)&&!ehMaqJur(r)&&r.venc&&dOnly(r.venc)<hoje).reduce((s,r)=>s+Math.max(0,parseFloat(r.valor||0)-parseFloat(r.vpago||0)),0);
   const cli=(arr,f)=>new Set(arr.filter(r=>okAno(r)&&f(r)).map(r=>(r.cliente||'').trim().toUpperCase()).filter(Boolean)).size;
   const tipos=[
@@ -3772,25 +3773,25 @@ function renderDashboard(){
     {k:'cheque',n:'Cheque',v:che,c:cli(DB.cheque||[],r=>aberto(r)&&!ehMaqJur(r)),cor:'#0ea5e9',bg:'#e0f2fe',ico:'card'},
     {k:'caderneta',n:'Caderneta',v:cad,c:cli(DB.caderneta||[],aberto),cor:'#f59e0b',bg:'#fef3c7',ico:'book',
       pago:(DB.caderneta||[]).filter(r=>okAno(r)&&!aberto(r)).reduce((s,r)=>s+(parseFloat(r.vpago||0)||parseFloat(r.valor||0)),0)},
-    {k:'renegociacao',n:'Renegociação',v:reneg,c:cli(DB.renegociacao||[],r=>getRenegAbertoEfetivo(r)>0),cor:'#8b5cf6',bg:'#ede9fe',ico:'handshake',
+    {k:'renegociacao',fora:true,n:'Renegociação',v:reneg,c:cli(DB.renegociacao||[],r=>getRenegAbertoEfetivo(r)>0),cor:'#8b5cf6',bg:'#ede9fe',ico:'handshake',
       pago:(DB.renegociacao||[]).filter(okAno).reduce((s,r)=>s+getRenegPagoEfetivo(r),0)},
     {k:'chargeback',n:'Chargeback',v:cb,c:cli(DB.chargeback||[],r=>(r.status||'').toUpperCase()!=='PAGO'),cor:'#ef4444',bg:'#fee2e2',ico:'back',
       pago:(DB.chargeback||[]).filter(r=>okAno(r)&&(r.status||'').toUpperCase()==='PAGO').reduce((s,r)=>s+parseFloat(r.taberto||0),0)}
   ];
   const R=62,C=2*Math.PI*R;let off=0;
-  const segs=tipos.filter(t=>t.v>0&&total>0).map(t=>{const len=C*t.v/total,o=`<circle r="${R}" cx="80" cy="80" fill="none" stroke="${t.cor}" stroke-width="22" stroke-dasharray="${Math.max(len-1.5,0.5).toFixed(2)} ${(C-len+1.5).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"><title>${t.n}: ${fmtR(t.v)}</title></circle>`;off+=len;return o;}).join('');
+  const segs=tipos.filter(t=>t.v>0&&total>0&&!t.fora).map(t=>{const len=C*t.v/total,o=`<circle r="${R}" cx="80" cy="80" fill="none" stroke="${t.cor}" stroke-width="22" stroke-dasharray="${Math.max(len-1.5,0.5).toFixed(2)} ${(C-len+1.5).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"><title>${t.n}: ${fmtR(t.v)}</title></circle>`;off+=len;return o;}).join('');
   const nCli=new Set([].concat(
     (DB.boleto||[]).filter(r=>okAno(r)&&aberto(r)&&!ehMaqJur(r)),(DB.cheque||[]).filter(r=>okAno(r)&&aberto(r)&&!ehMaqJur(r)),(DB.caderneta||[]).filter(r=>okAno(r)&&aberto(r)),
-    (DB.renegociacao||[]).filter(r=>okAno(r)&&getRenegAbertoEfetivo(r)>0),(DB.chargeback||[]).filter(r=>okAno(r)&&(r.status||'').toUpperCase()!=='PAGO')
+    (DB.chargeback||[]).filter(r=>okAno(r)&&(r.status||'').toUpperCase()!=='PAGO')
   ).map(r=>normNome(r.cliente)).filter(Boolean)).size;
   document.getElementById('gs-hero').innerHTML=`<div class="gs-hero2">
     <div class="gs-card gs-total"><div><div class="gs-lab">Total em aberto</div><div class="gs-big">${fmtR(total)}</div></div><div class="gs-sub2"><span class="gs-pill">Vencido<b>${scMi(vencBC)}</b></span><span class="gs-pill">Clientes<b>${nCli}</b></span></div></div>
     <div class="gs-card"><div class="gs-h" style="margin-bottom:8px"><h3>Composição da carteira</h3></div><div class="gs-donut">
       <svg viewBox="0 0 160 160"><circle r="${R}" cx="80" cy="80" fill="none" stroke="#eef2ee" stroke-width="22"/>${segs}<text x="80" y="77" text-anchor="middle" font-size="10" fill="#94a3b8">em aberto</text><text x="80" y="95" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d">${scMi(total).replace('R$ ','')}</text></svg>
-      <div class="gs-dl">${tipos.map(t=>`<div><i style="background:${t.cor}"></i>${t.n}<b>${total>0?(t.v/total*100).toFixed(1).replace('.',','):'0,0'}%</b></div>`).join('')}</div></div></div>
+      <div class="gs-dl">${tipos.filter(t=>!t.fora).map(t=>`<div><i style="background:${t.cor}"></i>${t.n}<b>${total>0?(t.v/total*100).toFixed(1).replace('.',','):'0,0'}%</b></div>`).join('')}</div></div></div>
   </div>`;
   const mj=maqJurResumo(),mjV=mj.boleto.v+mj.cheque.v,mjN=mj.boleto.n+mj.cheque.n;
-  document.getElementById('gs-tipos').innerHTML=`<div class="gs-tipos">${tipos.map(t=>`<div class="gs-card gs-tipo"><div class="gs-tipo-top">${gsIco(t.ico,t.bg,t.cor)}${t.n}</div><b>${fmtR(t.v)}</b><small>${t.c} cliente${t.c!==1?'s':''}${t.pago!==undefined?` · <span class="pg">pago ${scMi(t.pago).replace('R$ ','R$ ')}</span>`:''}</small></div>`).join('')}
+  document.getElementById('gs-tipos').innerHTML=`<div class="gs-tipos">${tipos.map(t=>`<div class="gs-card gs-tipo"${t.fora?' title="Acompanhamento do acordo. Os boletos/cheques renegociados já estão contados em Boleto/Cheque, por isso este saldo não entra no Total em aberto."':''}><div class="gs-tipo-top">${gsIco(t.ico,t.bg,t.cor)}${t.n}</div><b>${fmtR(t.v)}</b><small>${t.c} cliente${t.c!==1?'s':''}${t.pago!==undefined?` · <span class="pg">pago ${scMi(t.pago).replace('R$ ','R$ ')}</span>`:''}${t.fora?' · <span style="color:#b45309;font-weight:600">fora do total</span>':''}</small></div>`).join('')}
     <div class="gs-card gs-tipo gs-click" onclick="verMaqJur(${mj.boleto.n>=mj.cheque.n?"'boleto'":"'cheque'"})" title="Já recuperado na ação judicial, aguardando baixa. Fora da cobrança e dos indicadores."><div class="gs-tipo-top">${gsIco('scale','#f3e8ff','#7e22ce')}Máquina Jurídico</div><b>${fmtR(mjV)}</b><small>${mjN} título${mjN!==1?'s':''} · aguardando baixa</small></div></div>`;
 }
 
