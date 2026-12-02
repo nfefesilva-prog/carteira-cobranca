@@ -953,6 +953,69 @@ body.jur{background:var(--bg)!important}
 
 .mini-aging{display:none!important}
 #sync-badge{font-weight:700}
+
+/* ---------- 18. NEGOCIAÇÃO E RECUPERAÇÃO ---------- */
+.ng-aviso{border:1.5px solid #FED7AA;background:#FFF7ED;color:#9A3412;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:12.5px;line-height:1.5}
+.ng-aviso.ok{border-color:#BBF7D0;background:#F0FDF4;color:#166534}
+.ng-aviso b{font-weight:800}
+.ng-abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ng-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.ng-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:16px}
+.ng-card h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ng-card h3 small{font-weight:500;color:var(--muted);font-size:11.5px}
+.ng-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:10px}
+.ng-f{display:flex;flex-direction:column;gap:4px}
+.ng-f label{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.ng-f input,.ng-f select,.ng-f textarea{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;background:#fff;outline:none;font-family:inherit}
+.ng-f input:focus,.ng-f select:focus,.ng-f textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,126,128,.12)}
+.ng-f textarea{min-height:90px;resize:vertical}
+.ng-f .dica{font-size:10.5px;color:#94A3B8}
+.ng-tit{width:100%;border-collapse:collapse;font-size:12.5px}
+.ng-tit th{background:#F7FAFB;color:var(--muted);font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;padding:8px 10px;text-align:left;white-space:nowrap}
+.ng-tit td{padding:8px 10px;border-bottom:1px solid #EEF2F5;white-space:nowrap}
+.ng-tit td.n,.ng-tit th.n{text-align:right}
+.ng-tit tr.off td{opacity:.45}
+.ng-res{position:sticky;top:8px}
+.ng-hero{background:var(--grad);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.ng-hero small{opacity:.85;font-size:12px}
+.ng-hero .v{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:2px 0 8px}
+.ng-hero .l{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+.ng-hero .l b{display:block;font-size:15px}
+.ng-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.ng-mini div{background:#F7FAFB;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.ng-mini small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.ng-mini b{font-size:14px}
+.ng-alc{border-radius:12px;padding:11px 14px;font-size:12.5px;margin-bottom:12px;line-height:1.5}
+.ng-alc.ok{background:#E3F6EC;color:#0B7D45}
+.ng-alc.pend{background:#FEF3C7;color:#92400E}
+.ng-alc.exc{background:#FDE8EA;color:#B4232E}
+.ng-alc ul{margin:4px 0 0 18px}
+.ng-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ng-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ng-opt{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.ng-opt:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateY(-2px)}
+.ng-opt b{display:block;font-size:13px}.ng-opt .v{font-size:17px;font-weight:800;margin:2px 0}.ng-opt small{color:var(--muted);font-size:11px}
+.ng-st{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.st-rascunho{background:#EEF2F5;color:#475569}.st-aprov{background:#FEF3C7;color:#92400E}.st-aprovada{background:#E3EFFA;color:#1E5C99}
+.st-reprov{background:#FDE8EA;color:#B4232E}.st-enviada{background:#EDE9FE;color:#5B21B6}.st-aceita{background:#E3F6EC;color:#0B7D45}
+.st-recusada{background:#FDE8EA;color:#B4232E}.st-acordo{background:#0B7D45;color:#fff}.st-expirada{background:#EEF2F5;color:#64748B}
+.ng-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.ng-k{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 18px}
+.ng-k small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.ng-k b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.ng-tl{border-left:2px solid var(--line);margin:6px 0 0 6px;padding-left:14px}
+.ng-tl div{position:relative;padding:0 0 12px;font-size:12.5px}
+.ng-tl div::before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.ng-tl small{display:block;color:var(--muted);font-size:11px}
+.ng-modal{max-width:920px!important;width:96%!important;max-height:92vh;overflow:auto}
+.ng-alcg{width:100%;border-collapse:collapse;font-size:12.5px}
+.ng-alcg th,.ng-alcg td{padding:8px 10px;border-bottom:1px solid #EEF2F5;text-align:left}
+.ng-alcg th{background:#F7FAFB;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.ng-alcg input{width:86px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;font-size:13px}
+.ng-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.ng-chips span{background:#F1F5F9;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11px;cursor:pointer;color:#334155}
+.ng-chips span:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+@media(max-width:1000px){.ng-grid{grid-template-columns:1fr}.ng-res{position:static}}
 </style>
 </head>
 <body>
@@ -1447,6 +1510,15 @@ body.jur{background:var(--bg)!important}
       </div>
 
       <!-- CAMPANHA SEXTOU -->
+      <!-- NEGOCIAÇÃO E RECUPERAÇÃO -->
+      <div id="panel-negociacao" class="panel">
+        <div class="page-header"><h2>Negociação e Recuperação</h2><div class="page-sub">Simulador de acordos, propostas, alçadas, aprovação, confissão de dívida e histórico</div></div>
+        <div class="page-divider"></div>
+        <div id="neg-aviso"></div>
+        <div class="tab-chips" id="neg-abas"></div>
+        <div id="neg-corpo"></div>
+      </div>
+
       <!-- JURÍDICO -->
       <div id="panel-juridico" class="panel" style="padding:0;margin:-24px -28px -40px;height:calc(100vh - 134px)">
         <iframe id="frame-juridico" title="Jurídico" style="width:100%;height:100%;border:0;display:block"></iframe>
@@ -2074,7 +2146,7 @@ const MENU=[
     {t:'boleto',ic:'file-text',lb:'Boleto'},{t:'cheque',ic:'credit-card',lb:'Cheque'},{t:'caderneta',ic:'book-open',lb:'Caderneta'},
     {t:'renegociacao',ic:'handshake',lb:'Renegociação'},{t:'chargeback',ic:'undo-2',lb:'Chargeback'}]},
   {label:'Cobrança',icon:'phone',items:[
-    {t:'crm',ic:'phone',lb:'CRM de Cobrança'},{t:'retorno',ic:'refresh-cw',lb:'Retornos'},{t:'sextou',ic:'megaphone',lb:'Campanha Sextou'}]},
+    {t:'crm',ic:'phone',lb:'CRM de Cobrança'},{t:'negociacao',ic:'handshake',lb:'Negociação e Recuperação'},{t:'retorno',ic:'refresh-cw',lb:'Retornos'},{t:'sextou',ic:'megaphone',lb:'Campanha Sextou'}]},
   {label:'Gestão',icon:'chart-column',items:[
     {t:'visao360',ic:'eye',lb:'Visão 360°'},
     {t:'indicadores',ic:'trending-up',lb:'Indicadores',admin:true},{t:'relatorio',ic:'file-check',lb:'Fechamento',admin:true}]},
@@ -2114,7 +2186,7 @@ document.addEventListener('click',nbFechar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')nbFechar();});
 
 // ===== TABS =====
-const TAB_TITLES={gestao:'Gestão',boleto:'Boleto',cheque:'Cheque',caderneta:'Caderneta',renegociacao:'Renegociação',chargeback:'Chargeback',relatorio:'Relatório',crm:'CRM de Cobrança',retorno:'Retornos',indicadores:'Indicadores',sextou:'Campanha Sextou',juridico:'Jurídico'};
+const TAB_TITLES={gestao:'Gestão',boleto:'Boleto',cheque:'Cheque',caderneta:'Caderneta',renegociacao:'Renegociação',chargeback:'Chargeback',relatorio:'Relatório',crm:'CRM de Cobrança',retorno:'Retornos',indicadores:'Indicadores',sextou:'Campanha Sextou',juridico:'Jurídico',negociacao:'Negociação e Recuperação'};
 async function showTab(name,btn){
   if(name==='dashboard'||name==='saude')name='gestao';
   if((name==='indicadores'||name==='relatorio')&&!(currentUser&&currentUser.role==='admin')){alert('Indicadores e Fechamento são só da administradora.');return;}
@@ -3480,7 +3552,7 @@ function renderListaGerada(){
       <td style="font-weight:600;color:var(--sidebar)">${cliente}${(()=>{const dm=Math.max(...items.map(r=>r.vencISO?(diasAtrasoBruto(r.vencISO)||0):0));return dm>0?` <span class="badge" style="background:${dm>90?'#fee2e2':dm>30?'#fef9c3':'#dcfce7'};color:${dm>90?'#991b1b':dm>30?'#854d0e':'#166534'};margin-left:6px">${dm}d de atraso</span>`:'';})()}${isNao?' <span class="badge" style="background:#ffedd5;color:#9a3412;margin-left:6px">⚠ Tentar novamente</span>':''}</td>
       <td style="text-align:right"><b style="color:#166534;font-size:14px">${fmtR(totalCli)}</b></td>
       <td style="white-space:nowrap">${['BOLETO','CHEQUE','CADERNETA','CHARGEBACK'].filter(t=>items.some(r=>r.tipo===t)).map(t=>{const n=items.filter(r=>r.tipo===t).length;return `<span class="badge ${t==='BOLETO'?'bg-blue':t==='CHEQUE'?'bg-purple':'bg-gray'}" style="margin-right:4px">${t}${n>1?' ×'+n:''}</span>`;}).join('')}</td>
-      <td style="white-space:nowrap"><button class="btn btn-primary btn-sm" onclick="acionarCliente('${cliente.replace(/'/g,"\\'")}')">Acionar</button> <button class="btn btn-outline btn-sm" title="Imprimir relatório do cliente" onclick="printClientes([{nome:'${cliente.replace(/'/g,"\\'")}'}])">🖨</button></td>
+      <td style="white-space:nowrap"><button class="btn btn-primary btn-sm" onclick="acionarCliente('${cliente.replace(/'/g,"\\'")}')">Acionar</button> <button class="btn btn-outline btn-sm" title="Simular negociação" onclick="negAbrirCliente('${cliente.replace(/'/g,"\\'")}')">Negociar</button> <button class="btn btn-outline btn-sm" title="Imprimir relatório do cliente" onclick="printClientes([{nome:'${cliente.replace(/'/g,"\\'")}'}])">🖨</button></td>
     </tr>`;
   }).join('');
   tbody.innerHTML=rowsHtml;
@@ -3604,7 +3676,7 @@ function printClientes(items){
 }
 // 1º abre o relatório na tela; só ao clicar em "Salvar / Imprimir" abre a janela de salvar/imprimir
 let _prevRelHTML='';
-function abrirPreviaRelatorio(html){
+function abrirPreviaRelatorio(html,titulo){
   _prevRelHTML=html;
   let bg=document.getElementById('modal-rel-prev');
   if(!bg){
@@ -3614,6 +3686,7 @@ function abrirPreviaRelatorio(html){
     document.body.appendChild(bg);
   }
   document.getElementById('rel-prev-body').innerHTML=html;
+  bg.querySelector('h2').textContent=titulo||'Relatório de Cobrança';
   bg.classList.add('open');
 }
 function fecharPreviaRelatorio(){const bg=document.getElementById('modal-rel-prev');if(bg)bg.classList.remove('open');}
@@ -5703,6 +5776,7 @@ function renderAba(name){
   else if(['boleto','cheque','caderneta','renegociacao','chargeback'].includes(name)){populateFilters();gfAplicarDOM();renderTable(name);}
   else if(name==='crm'){populateGenAnos();gfAplicarDOM();renderCRM();carregarListaFixaHoje();renderReguaFaixas();}
   else if(name==='retorno'){renderRetorno();const rdEl=document.getElementById('rel-data');if(rdEl)rdEl.value=new Date().toISOString().split('T')[0];renderRelatorioDiario();}
+  else if(name==='negociacao'){negIniciar();}
   else if(name==='relatorio'){initRelatorio();}
   else if(name==='indicadores'){renderIndicadores();}
   else if(name==='sextou'){const el=document.getElementById('sex-data');if(!el.value)el.value=nearestFriday();renderSextou();}
@@ -5711,6 +5785,579 @@ gfRenderTopo();
 
 
 temaIniciar();
+// ===== NEGOCIAÇÃO E RECUPERAÇÃO (módulo do CRM) =====
+// Parâmetros (alçadas, textos e dados da empresa) ficam em "Configurações" e são PROVISÓRIOS até o POP de cobrança ser aplicado.
+const NEG_NIVEIS=['cobradora','supervisao','coordenacao'];
+const NEG_NIVEL_NOME={cobradora:'Cobradora',supervisao:'Supervisão',coordenacao:'Coordenação',excecao:'Exceção (acima da Coordenação)'};
+const NEG_TXT_CONFISSAO=`INSTRUMENTO PARTICULAR DE CONFISSÃO DE DÍVIDA E PARCELAMENTO
+
+(MODELO PROVISÓRIO: substituir pelo modelo oficial da empresa e validar com o jurídico antes de usar)
+
+CREDORA: {{empresa_razao}}, inscrita no CNPJ sob nº {{empresa_cnpj}}, com sede em {{empresa_endereco}}, neste ato representada por {{empresa_representante}}.
+
+DEVEDOR(A): {{cliente}}, inscrito(a) sob CPF/CNPJ nº {{cliente_doc}}, com endereço em {{cliente_endereco}}.
+
+CLÁUSULA 1ª - DA CONFISSÃO. O(A) DEVEDOR(A) reconhece e confessa dever à CREDORA a quantia de {{valor_atualizado}}, referente aos títulos relacionados abaixo, vencidos e não pagos, atualizada até {{data}}.
+
+{{titulos_html}}
+
+CLÁUSULA 2ª - DO DESCONTO E DO VALOR ACORDADO. Sobre o valor acima, a CREDORA concede desconto de {{desconto}}, de modo que o valor acordado para quitação é de {{valor_acordo}}, a ser pago na forma da cláusula seguinte.
+
+CLÁUSULA 3ª - DA FORMA DE PAGAMENTO. {{condicoes}}
+
+{{cronograma_html}}
+
+CLÁUSULA 4ª - DO INADIMPLEMENTO. O atraso no pagamento de qualquer parcela implicará o vencimento antecipado das demais, a perda dos descontos concedidos (retornando-se ao valor integral atualizado, abatidos os valores já pagos) e a incidência de {{empresa_encargos}}.
+
+CLÁUSULA 5ª - DO FORO. Fica eleito o foro da comarca de {{foro}} para dirimir quaisquer questões decorrentes deste instrumento.
+
+E, por estarem de acordo, firmam o presente em duas vias de igual teor, na presença de duas testemunhas.
+
+{{cidade}}, {{data_extenso}}.`;
+const NEG_TXT_NOTIFICACAO=`NOTIFICAÇÃO EXTRAJUDICIAL DE COBRANÇA
+
+(MODELO PROVISÓRIO: substituir pelo modelo oficial da empresa e validar com o jurídico antes de usar)
+
+{{cidade}}, {{data_extenso}}.
+
+À {{cliente}}
+CPF/CNPJ: {{cliente_doc}}
+
+Prezado(a) cliente,
+
+Em nome de {{empresa_razao}}, CNPJ {{empresa_cnpj}}, NOTIFICAMOS V.Sa. de que constam em aberto os títulos abaixo, vencidos e não pagos, que somam {{valor_atualizado}} atualizados até {{data}}.
+
+{{titulos_html}}
+
+Solicitamos a regularização no prazo de {{prazo_dias}} dias, contados do recebimento desta, podendo V.Sa. procurar nossa equipe para negociar condições de pagamento.
+
+Não havendo a regularização no prazo indicado, poderão ser adotadas as medidas cabíveis para a cobrança do débito.
+
+Atenciosamente,
+{{empresa_razao}}
+{{responsavel}}`;
+const NEG_TXT_PROPOSTA=`Olá, {{cliente}}! Aqui é {{responsavel}}, da {{empresa_razao}}.
+
+Preparei uma proposta para você regularizar seus débitos:
+• Valor atualizado: {{valor_atualizado}}
+• Desconto concedido: {{desconto}}
+• Valor do acordo: {{valor_acordo}}
+
+{{condicoes}}
+
+Proposta válida até {{validade}}. Posso confirmar para você?`;
+const NEG_CFG_PADRAO={
+  provisorio:true,
+  alcadas:{
+    cobradora:{descJurosMax:20,descPrincipalMax:0,entradaMinPct:30,parcMax:3,parcelaMin:150},
+    supervisao:{descJurosMax:50,descPrincipalMax:5,entradaMinPct:20,parcMax:6,parcelaMin:150},
+    coordenacao:{descJurosMax:100,descPrincipalMax:15,entradaMinPct:10,parcMax:12,parcelaMin:100}
+  },
+  jurosParcelamentoMes:0,validadeDias:5,prazoNotificacaoDias:5,
+  usuarios:{},
+  empresa:{razao:'LEO MADEIRAS (razão social completa: preencher)',cnpj:'(CNPJ: preencher)',endereco:'(endereço: preencher)',cidade:'Cuiabá',foro:'Cuiabá/MT',representante:'(representante legal: preencher)',encargosMora:'multa e juros de mora conforme o POP (definir)'},
+  modelos:{confissao:NEG_TXT_CONFISSAO,notificacao:NEG_TXT_NOTIFICACAO,proposta:NEG_TXT_PROPOSTA}
+};
+let NEG={props:[],cfg:null,api:false,pronto:false,aba:'simulador',sim:null,fStatus:'',fBusca:'',fPeriodo:''};
+
+// ---------- utilidades ----------
+const ngR=v=>'R$ '+(parseFloat(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ngP=v=>(parseFloat(v)||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const ng2=x=>Math.round((+x||0)*100)/100;
+function ngAddDias(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+const ngData=iso=>iso?fmtDate(String(iso).slice(0,10)):'—';
+const ngDH=iso=>{try{return new Date(iso).toLocaleString('pt-BR');}catch(e){return iso||'';}};
+function ngMerge(base,extra){const o=JSON.parse(JSON.stringify(base));(function m(a,b){Object.keys(b||{}).forEach(k=>{if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')m(a[k],b[k]);else if(b[k]!==undefined)a[k]=b[k];});})(o,extra||{});return o;}
+function ngRank(n){const i=NEG_NIVEIS.indexOf(n);return n==='excecao'?3:i;}
+function ngNivelUsuario(){
+  const u=currentUser||{};const nm=String(u.nome||'').toLowerCase();
+  const m=(NEG.cfg&&NEG.cfg.usuarios||{})[nm];if(m&&NEG_NIVEIS.includes(m))return m;
+  return u.role==='admin'?'coordenacao':u.role==='editor'?'supervisao':'cobradora';
+}
+const ngEhAdmin=()=>!!(currentUser&&currentUser.role==='admin');
+
+// ---------- persistência: API (tabelas neg_*) ou, se ainda não existirem, modo local ----------
+async function negCarregar(){
+  NEG.pronto=false;
+  try{
+    const [a,b]=await Promise.all([fetch(`${API_URL}/api/neg_propostas`),fetch(`${API_URL}/api/neg_config`)]);
+    if(a.ok&&b.ok){
+      const pa=await a.json(),cb=await b.json();
+      if(Array.isArray(pa)&&Array.isArray(cb)){
+        NEG.props=pa.map(negHidrata);
+        const row=cb.find(r=>r._uid==='cfg');
+        NEG.cfg=ngMerge(NEG_CFG_PADRAO,row&&row.dados?JSON.parse(row.dados):{});
+        NEG.api=true;NEG.pronto=true;return;
+      }
+    }
+  }catch(e){console.warn('Negociação: API indisponível',e);}
+  NEG.api=false;
+  try{NEG.props=JSON.parse(localStorage.getItem('neg_props_v1')||'[]').map(negHidrata);}catch(e){NEG.props=[];}
+  try{NEG.cfg=ngMerge(NEG_CFG_PADRAO,JSON.parse(localStorage.getItem('neg_cfg_v1')||'{}'));}catch(e){NEG.cfg=ngMerge(NEG_CFG_PADRAO,{});}
+  NEG.pronto=true;
+}
+function negHidrata(r){let d={};try{d=typeof r.dados==='string'?JSON.parse(r.dados||'{}'):(r.dados||{});}catch(e){}if(!d.historico)d.historico=[];return {...r,d};}
+function negLinha(p){return {_uid:p._uid,cliente:p.cliente,status:p.status,valor_original:p.valor_original,valor_acordo:p.valor_acordo,desconto_pct:p.desconto_pct,entrada:p.entrada,parcelas:p.parcelas,responsavel:p.responsavel,criado_em:p.criado_em,atualizado_em:p.atualizado_em,dados:JSON.stringify(p.d)};}
+async function negPersistir(p){
+  p.atualizado_em=new Date().toISOString();
+  const i=NEG.props.findIndex(x=>x._uid===p._uid);if(i>=0)NEG.props[i]=p;else NEG.props.unshift(p);
+  if(NEG.api){return await sbSave('neg_propostas',negLinha(p));}
+  try{localStorage.setItem('neg_props_v1',JSON.stringify(NEG.props.map(negLinha)));showToast('✅ Salvo neste computador (modo local)','ok');return true;}catch(e){showToast('⚠️ Não foi possível salvar','error');return false;}
+}
+async function negSalvarCfg(){
+  const row={_uid:'cfg',dados:JSON.stringify(NEG.cfg),atualizado_em:new Date().toISOString(),atualizado_por:(currentUser&&currentUser.nome)||''};
+  if(NEG.api)return await sbSave('neg_config',row);
+  try{localStorage.setItem('neg_cfg_v1',JSON.stringify(NEG.cfg));showToast('✅ Configuração salva neste computador (modo local)','ok');return true;}catch(e){return false;}
+}
+async function negApagar(uid){
+  NEG.props=NEG.props.filter(x=>x._uid!==uid);
+  if(NEG.api)return await sbDel('neg_propostas',uid);
+  try{localStorage.setItem('neg_props_v1',JSON.stringify(NEG.props.map(negLinha)));}catch(e){}
+}
+
+// ---------- títulos em aberto do cliente (todas as carteiras) ----------
+function negClientesAbertos(){
+  const m=new Map();
+  const add=(nome)=>{const k=normNome(nome);if(k&&!m.has(k))m.set(k,String(nome).trim());};
+  (DB.boleto||[]).forEach(r=>{if((r.sit||'').toUpperCase()!=='PAGO'&&!ehMaqJur(r))add(r.cliente);});
+  (DB.cheque||[]).forEach(r=>{if((r.sit||'').toUpperCase()!=='PAGO'&&!ehMaqJur(r))add(r.cliente);});
+  (DB.caderneta||[]).forEach(r=>{if((r.sit||'').toUpperCase()!=='PAGO')add(r.cliente);});
+  (DB.chargeback||[]).forEach(r=>{if((r.status||'').toUpperCase()!=='PAGO')add(r.cliente);});
+  return [...m.values()].sort((a,b)=>a.localeCompare(b));
+}
+function negTitulosDoCliente(nome){
+  const n=normNome(nome),out=[];
+  const enr=(t)=>{const iso=t.venc?dOnly(t.venc):'';const dias=iso?calcAtraso(iso):0;t.venc=iso;t.dias=dias;t.juros=ng2(calcJuros(t.valor,dias));t.total=ng2(t.valor+t.juros);t.sel=true;return t;};
+  (DB.boleto||[]).forEach(r=>{if(normNome(r.cliente)!==n||(r.sit||'').toUpperCase()==='PAGO'||ehMaqJur(r))return;const v=ng2(Math.max(0,(+r.valor||0)-(+r.vpago||0)));if(v>0)out.push(enr({fonte:'boleto',uid:r._uid,tipo:'BOLETO',id:r.id,ref:r.atrib||'',venc:r.venc,valor:v}));});
+  (DB.cheque||[]).forEach(r=>{if(normNome(r.cliente)!==n||(r.sit||'').toUpperCase()==='PAGO'||ehMaqJur(r))return;const v=ng2(Math.max(0,(+r.valor||0)-(+r.vpago||0)));if(v>0)out.push(enr({fonte:'cheque',uid:r._uid,tipo:'CHEQUE',id:r.id,ref:'Cheque '+(r.num||''),venc:r.venc,valor:v}));});
+  (DB.caderneta||[]).forEach(r=>{if(normNome(r.cliente)!==n||(r.sit||'').toUpperCase()==='PAGO')return;const v=ng2(Math.max(0,(+r.valor||0)-(+r.vpago||0)));if(v>0)out.push(enr({fonte:'caderneta',uid:r._uid,tipo:'CADERNETA',id:r.id,ref:(r.mes||'')+'/'+(r.ano||''),venc:'',valor:v}));});
+  (DB.chargeback||[]).forEach(r=>{if(normNome(r.cliente)!==n||(r.status||'').toUpperCase()==='PAGO')return;const v=ng2(+r.taberto||0);if(v>0)out.push(enr({fonte:'chargeback',uid:r._uid,tipo:'CHARGEBACK',id:r.id,ref:'Ano '+(r.ano||''),venc:'',valor:v}));});
+  return out.sort((a,b)=>(a.venc||'9999').localeCompare(b.venc||'9999'));
+}
+
+// ---------- cálculo da simulação ----------
+function negCalc(s){
+  const sel=(s.titulos||[]).filter(t=>t.sel);
+  const P=ng2(sel.reduce((x,t)=>x+t.valor,0)),J=ng2(sel.reduce((x,t)=>x+t.juros,0)),T=ng2(P+J);
+  const dJ=ng2(J*Math.min(100,Math.max(0,+s.descJ||0))/100),dP=ng2(P*Math.min(100,Math.max(0,+s.descP||0))/100);
+  const B=ng2(Math.max(0,T-dJ-dP));
+  const n=Math.max(0,parseInt(s.parcelas)||0);
+  let E=s.entTipo==='pct'?ng2(B*(+s.entVal||0)/100):ng2(+s.entVal||0);
+  if(n<=0)E=B;E=Math.min(Math.max(E,0),B);
+  const F=ng2(B-E),r=(+s.jurosParc||0)/100,arr=[];
+  if(n>0&&F>0){
+    const pm=r>0?ng2(F*r/(1-Math.pow(1+r,-n))):ng2(F/n);let acum=0;
+    for(let i=1;i<=n;i++){let v=pm;if(r<=0&&i===n)v=ng2(F-acum);acum=ng2(acum+v);arr.push({n:i,venc:ngAddDias(s.venc1,(i-1)*(parseInt(s.per)||30)),valor:v});}
+  }
+  const totalParc=ng2(arr.reduce((x,p)=>x+p.valor,0));
+  return {sel,P,J,T,dJ,dP,B,E,F,n,arr,totalAcordo:ng2(E+totalParc),desc:ng2(dJ+dP),descPct:T>0?(dJ+dP)/T*100:0,entPct:B>0?E/B*100:0,vParc:arr[0]?arr[0].valor:0};
+}
+// menor alçada que cobre as condições + motivos de quem não cobre
+function negMotivos(c,s,nivel){
+  const a=NEG.cfg.alcadas[nivel],m=[];
+  if((+s.descJ||0)>a.descJurosMax+1e-9)m.push(`desconto nos juros de ${ngP(s.descJ)} (máx. ${ngP(a.descJurosMax)})`);
+  if((+s.descP||0)>a.descPrincipalMax+1e-9)m.push(`desconto no principal de ${ngP(s.descP)} (máx. ${ngP(a.descPrincipalMax)})`);
+  if(c.n>0&&c.entPct<a.entradaMinPct-1e-9)m.push(`entrada de ${ngP(c.entPct)} (mín. ${ngP(a.entradaMinPct)})`);
+  if(c.n>a.parcMax)m.push(`${c.n} parcelas (máx. ${a.parcMax})`);
+  if(c.n>0&&c.F>0&&c.vParc<a.parcelaMin-1e-9)m.push(`parcela de ${ngR(c.vParc)} (mín. ${ngR(a.parcelaMin)})`);
+  return m;
+}
+function negAlcada(c,s){
+  const meu=ngNivelUsuario();let exigido='excecao';
+  for(const n of NEG_NIVEIS){if(!negMotivos(c,s,n).length){exigido=n;break;}}
+  const dentro=exigido!=='excecao'&&ngRank(meu)>=ngRank(exigido);
+  return {meu,exigido,dentro,motivos:negMotivos(c,s,meu)};
+}
+
+// ---------- estado do simulador ----------
+function negSimNovo(cliente){
+  const hoje=hojeISO(),cfg=NEG.cfg;
+  return {_uid:null,numero:'',cliente:cliente||'',doc:'',end:'',tel:'',titulos:cliente?negTitulosDoCliente(cliente):[],descJ:0,descP:0,entTipo:'pct',entVal:30,parcelas:3,dataEntrada:hoje,venc1:ngAddDias(hoje,30),per:30,jurosParc:cfg.jurosParcelamentoMes,validade:cfg.validadeDias,obs:'',origem:''};
+}
+async function negAbrirCliente(nome){
+  await showTab('negociacao');
+  if(!NEG.pronto)await negCarregar();
+  NEG.aba='simulador';NEG.sim=negSimNovo(nome);negRender();
+}
+async function negIniciar(){
+  if(!NEG.pronto)await negCarregar();
+  if(!NEG.sim)NEG.sim=negSimNovo('');
+  negRender();
+}
+
+// ---------- tela ----------
+function negRender(){
+  const raiz=document.getElementById('panel-negociacao');if(!raiz||!NEG.cfg)return;
+  const aviso=document.getElementById('neg-aviso'),abas=document.getElementById('neg-abas');
+  let av='';
+  if(!NEG.api)av+=`<div class="ng-aviso"><b>Modo local.</b> As tabelas <code>neg_propostas</code> e <code>neg_config</code> ainda não existem no servidor, então as propostas ficam salvas só neste computador. Para compartilhar entre os usuários, crie as tabelas e atualize a API (arquivos <b>neg_tabelas.sql</b> e <b>worker.js</b>).</div>`;
+  if(NEG.cfg.provisorio)av+=`<div class="ng-aviso"><b>Parâmetros provisórios.</b> As alçadas, os textos de confissão e notificação e os dados da empresa são exemplos. ${ngEhAdmin()?'Ajuste em <b>Configurações</b> conforme o POP de cobrança e desmarque "provisório".':'A administradora vai ajustar conforme o POP de cobrança.'}</div>`;
+  aviso.innerHTML=av;
+  const nPend=NEG.props.filter(p=>p.status==='EM APROVAÇÃO').length;
+  const lista=[['simulador','Simulador'],['propostas','Propostas'],['aprovacoes','Aprovações'+(nPend?` <b>${nPend}</b>`:'')],['historico','Histórico']];
+  if(ngEhAdmin())lista.push(['config','Configurações']);
+  abas.innerHTML=lista.map(([k,l])=>`<button type="button" class="chip${NEG.aba===k?' on':''}" onclick="NEG.aba='${k}';negRender()">${l}</button>`).join('');
+  const corpo=document.getElementById('neg-corpo');
+  if(NEG.aba==='simulador')corpo.innerHTML=negHtmlSimulador();
+  else if(NEG.aba==='propostas')corpo.innerHTML=negHtmlPropostas();
+  else if(NEG.aba==='aprovacoes')corpo.innerHTML=negHtmlAprovacoes();
+  else if(NEG.aba==='historico')corpo.innerHTML=negHtmlHistorico();
+  else if(NEG.aba==='config'&&ngEhAdmin())corpo.innerHTML=negHtmlConfig();
+  if(NEG.aba==='simulador')negSimAtualiza();
+}
+const NEG_ST={'RASCUNHO':'st-rascunho','EM APROVAÇÃO':'st-aprov','APROVADA':'st-aprovada','REPROVADA':'st-reprov','ENVIADA':'st-enviada','ACEITA':'st-aceita','RECUSADA':'st-recusada','ACORDO GERADO':'st-acordo','EXPIRADA':'st-expirada'};
+function negStatusVis(p){
+  if(['APROVADA','ENVIADA'].includes(p.status)&&p.d.validade_ate&&p.d.validade_ate<hojeISO())return 'EXPIRADA';
+  return p.status;
+}
+const negBadge=p=>{const s=negStatusVis(p);return `<span class="ng-st ${NEG_ST[s]||'st-rascunho'}">${s}</span>`;};
+
+// ---------- SIMULADOR ----------
+function negHtmlSimulador(){
+  const s=NEG.sim,clientes=negClientesAbertos();
+  const ant=s.cliente?NEG.props.filter(p=>normNome(p.cliente)===normNome(s.cliente)).slice(0,5):[];
+  return `<div class="ng-grid"><div>
+    <div class="ng-card"><h3>1. Devedor e títulos <small>consolidação de várias dívidas</small></h3>
+      <div class="ng-row"><div class="ng-f" style="grid-column:span 2"><label>Cliente</label><input id="ng-cli" list="ng-clientes" value="${esc(s.cliente)}" placeholder="Digite ou escolha o cliente" onchange="negSelCliente(this.value)"><datalist id="ng-clientes">${clientes.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+        <div class="ng-f"><label>CPF / CNPJ</label><input value="${esc(s.doc)}" oninput="NEG.sim.doc=this.value"></div>
+        <div class="ng-f"><label>Telefone</label><input value="${esc(s.tel)}" oninput="NEG.sim.tel=this.value"></div></div>
+      <div class="ng-row"><div class="ng-f" style="grid-column:1/-1"><label>Endereço</label><input value="${esc(s.end)}" oninput="NEG.sim.end=this.value"></div></div>
+      ${s.titulos.length?`<div style="overflow:auto"><table class="ng-tit"><thead><tr><th><input type="checkbox" checked onchange="negSelTodos(this.checked)"></th><th>Tipo</th><th>ID</th><th>Ref.</th><th>Venc.</th><th class="n">Atraso</th><th class="n">Valor</th><th class="n">Juros</th><th class="n">Total</th></tr></thead><tbody>
+        ${s.titulos.map((t,i)=>`<tr id="ngt-${i}" class="${t.sel?'':'off'}"><td><input type="checkbox" ${t.sel?'checked':''} onchange="negSelTitulo(${i},this.checked)"></td><td>${t.tipo}</td><td>${esc(t.id||'—')}</td><td>${esc(t.ref)}</td><td>${t.venc?ngData(t.venc):'—'}</td><td class="n">${t.dias?t.dias+'d':'—'}</td><td class="n">${ngR(t.valor)}</td><td class="n">${ngR(t.juros)}</td><td class="n"><b>${ngR(t.total)}</b></td></tr>`).join('')}</tbody></table></div>`
+        :`<p style="color:var(--text2);font-size:12.5px">${s.cliente?'Nenhum título em aberto para este cliente.':'Escolha o cliente para carregar os títulos em aberto (Boleto, Cheque, Caderneta e Chargeback).'}</p>`}
+      ${ant.length?`<div style="margin-top:10px;font-size:12px;color:var(--text2)"><b>Propostas anteriores deste cliente:</b> ${ant.map(p=>`<a href="#" onclick="negAbrirProposta('${p._uid}');return false">${esc(p.d.numero||'—')} · ${ngR(p.valor_acordo)} · ${negStatusVis(p)}</a>`).join(' &nbsp;|&nbsp; ')}</div>`:''}
+    </div>
+    <div class="ng-card"><h3>2. Condições <small>desconto, entrada e parcelamento</small></h3>
+      <div class="ng-row">
+        <div class="ng-f"><label>Desconto nos juros (%)</label><input type="number" min="0" max="100" step="0.5" value="${s.descJ}" oninput="negSimCampo('descJ',this.value)"></div>
+        <div class="ng-f"><label>Desconto no principal (%)</label><input type="number" min="0" max="100" step="0.5" value="${s.descP}" oninput="negSimCampo('descP',this.value)"></div>
+        <div class="ng-f"><label>&nbsp;</label><button type="button" class="btn btn-outline btn-sm" onclick="negDescMax()">Usar desconto máximo da minha alçada</button></div></div>
+      <div class="ng-row">
+        <div class="ng-f"><label>Entrada</label><div style="display:flex;gap:6px"><select onchange="negSimCampo('entTipo',this.value)"><option value="pct"${s.entTipo==='pct'?' selected':''}>%</option><option value="val"${s.entTipo==='val'?' selected':''}>R$</option></select><input type="number" min="0" step="0.01" value="${s.entVal}" oninput="negSimCampo('entVal',this.value)" style="flex:1"></div></div>
+        <div class="ng-f"><label>Nº de parcelas</label><input type="number" min="0" max="60" value="${s.parcelas}" oninput="negSimCampo('parcelas',this.value)"><span class="dica">0 = pagamento à vista (só entrada)</span></div>
+        <div class="ng-f"><label>Intervalo (dias)</label><input type="number" min="1" value="${s.per}" oninput="negSimCampo('per',this.value)"></div></div>
+      <div class="ng-row">
+        <div class="ng-f"><label>Vencimento da entrada</label><input type="date" value="${s.dataEntrada}" oninput="negSimCampo('dataEntrada',this.value)"></div>
+        <div class="ng-f"><label>Vencimento da 1ª parcela</label><input type="date" value="${s.venc1}" oninput="negSimCampo('venc1',this.value)"></div>
+        <div class="ng-f"><label>Juros do parcelamento (% a.m.)</label><input type="number" min="0" step="0.1" value="${s.jurosParc}" oninput="negSimCampo('jurosParc',this.value)"></div>
+        <div class="ng-f"><label>Validade (dias)</label><input type="number" min="1" value="${s.validade}" oninput="negSimCampo('validade',this.value)"></div></div>
+      <div class="ng-row"><div class="ng-f" style="grid-column:1/-1"><label>Observações</label><input value="${esc(s.obs)}" oninput="NEG.sim.obs=this.value" placeholder="Ex.: cliente prometeu pagar a entrada na sexta"></div></div>
+    </div>
+    <div class="ng-card"><h3>Opções para oferecer ao cliente <small>clique para carregar no simulador</small></h3><div class="ng-opts" id="ng-opcoes"></div></div>
+  </div>
+  <div class="ng-res" id="ng-res"></div></div>`;
+}
+function negSelCliente(v){
+  const nome=(v||'').trim();const s=NEG.sim;
+  const achado=negClientesAbertos().find(c=>normNome(c)===normNome(nome));
+  s.cliente=achado||nome;s.titulos=s.cliente?negTitulosDoCliente(s.cliente):[];
+  setTimeout(negRender,0); // adia: evita redesenhar durante o evento de saída do campo
+}
+function negSelTodos(on){NEG.sim.titulos.forEach((t,i)=>{t.sel=on;const tr=document.getElementById('ngt-'+i);if(tr){tr.className=on?'':'off';const ck=tr.querySelector('input');if(ck)ck.checked=on;}});negSimAtualiza();}
+function negSelTitulo(i,on){NEG.sim.titulos[i].sel=on;const tr=document.getElementById('ngt-'+i);if(tr)tr.className=on?'':'off';negSimAtualiza();}
+function negSimCampo(k,v){NEG.sim[k]=(['entTipo','dataEntrada','venc1'].includes(k))?v:(v===''?0:parseFloat(v));negSimAtualiza();}
+function negDescMax(){const a=NEG.cfg.alcadas[ngNivelUsuario()];NEG.sim.descJ=a.descJurosMax;NEG.sim.descP=a.descPrincipalMax;negRender();}
+function negTextoCond(c,s){
+  const p=[];
+  if(c.n<=0)p.push(`Pagamento à vista de ${ngR(c.E)}, com vencimento em ${ngData(s.dataEntrada)}.`);
+  else{
+    if(c.E>0)p.push(`Entrada de ${ngR(c.E)}, com vencimento em ${ngData(s.dataEntrada)}.`);
+    p.push(`${c.n} parcela${c.n>1?'s':''} de ${ngR(c.vParc)}${(parseInt(s.per)||30)===30?', mensais':', a cada '+(parseInt(s.per)||30)+' dias'}, com a primeira em ${ngData(s.venc1)}.`);
+  }
+  return p.join(' ');
+}
+function negSimAtualiza(){
+  const box=document.getElementById('ng-res');if(!box||!NEG.sim)return;
+  const s=NEG.sim,c=negCalc(s),al=negAlcada(c,s);
+  const cls=al.dentro?'ok':(al.exigido==='excecao'?'exc':'pend');
+  const msg=al.dentro?`<b>Dentro da sua alçada</b> (${NEG_NIVEL_NOME[al.meu]}). Não precisa de aprovação.`
+    :`<b>Requer aprovação: ${NEG_NIVEL_NOME[al.exigido]}.</b>${al.motivos.length?`<ul>${al.motivos.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}`;
+  box.innerHTML=`<div class="ng-hero"><small>Valor do acordo</small><div class="v">${ngR(c.totalAcordo)}</div>
+      <div class="l"><div><small>Atualizado</small><b>${ngR(c.T)}</b></div><div><small>Desconto</small><b>${ngR(c.desc)} (${ngP(c.descPct)})</b></div><div><small>${c.n<=0?'À vista':'Entrada'}</small><b>${ngR(c.E)}</b></div>${c.n>0?`<div><small>Parcelas</small><b>${c.n} × ${ngR(c.vParc)}</b></div>`:''}</div></div>
+    <div class="ng-mini"><div><small>Principal</small><b>${ngR(c.P)}</b></div><div><small>Juros (6% a.m.)</small><b>${ngR(c.J)}</b></div><div><small>Títulos</small><b>${c.sel.length}</b></div><div><small>Entrada</small><b>${ngP(c.entPct)}</b></div></div>
+    <div class="ng-alc ${cls}">${msg}</div>
+    ${c.sel.length?`<div class="ng-card" style="padding:12px 14px"><h3 style="margin-bottom:8px">Cronograma</h3><table class="ng-tit"><thead><tr><th>Parcela</th><th>Vencimento</th><th class="n">Valor</th></tr></thead><tbody>
+      ${c.E>0?`<tr><td>${c.n<=0?'À vista':'Entrada'}</td><td>${ngData(s.dataEntrada)}</td><td class="n">${ngR(c.E)}</td></tr>`:''}
+      ${c.arr.map(p=>`<tr><td>${p.n}/${c.n}</td><td>${ngData(p.venc)}</td><td class="n">${ngR(p.valor)}</td></tr>`).join('')}
+      <tr><td colspan="2"><b>Total</b></td><td class="n"><b>${ngR(c.totalAcordo)}</b></td></tr></tbody></table></div>`:''}
+    <div class="ng-acts">
+      <button class="btn btn-primary" onclick="negSalvarSim('registrar')">${al.dentro?'Registrar proposta':'Enviar para aprovação'}</button>
+      <button class="btn btn-outline" onclick="negSalvarSim('rascunho')">Salvar rascunho</button>
+      <button class="btn btn-outline" onclick="negCopiarProposta()">Copiar texto da proposta</button>
+      <button class="btn btn-outline" onclick="negDocSim('notificacao')">Gerar notificação</button>
+    </div>`;
+  // opções prontas dentro da alçada do usuário
+  const op=document.getElementById('ng-opcoes');
+  if(op){
+    if(!c.sel.length){op.innerHTML='<p style="color:var(--text2);font-size:12.5px">Selecione os títulos para ver as opções.</p>';return;}
+    const a=NEG.cfg.alcadas[al.meu],cand=[
+      {t:'À vista com desconto máximo',descJ:a.descJurosMax,descP:a.descPrincipalMax,entTipo:'pct',entVal:100,parcelas:0},
+      {t:`${Math.min(a.entradaMinPct+10,50)}% de entrada + 3x`,descJ:Math.min(a.descJurosMax,(+s.descJ||0)||a.descJurosMax),descP:0,entTipo:'pct',entVal:Math.min(a.entradaMinPct+10,50),parcelas:Math.min(3,a.parcMax)},
+      {t:`${a.entradaMinPct}% de entrada + ${a.parcMax}x`,descJ:0,descP:0,entTipo:'pct',entVal:a.entradaMinPct,parcelas:a.parcMax},
+      {t:'Sem desconto em 12x (exige aprovação)',descJ:0,descP:0,entTipo:'pct',entVal:10,parcelas:12}
+    ];
+    op.innerHTML=cand.map((o,i)=>{const cc=negCalc({...s,...o}),aa=negAlcada(cc,{...s,...o});
+      return `<div class="ng-opt" onclick="negUsarOpcao(${i})" data-o='${JSON.stringify(o)}'><b>${o.t}</b><div class="v">${ngR(cc.totalAcordo)}</div><small>${cc.n<=0?'à vista':`entrada ${ngR(cc.E)} + ${cc.n}× ${ngR(cc.vParc)}`}</small><br><small>${aa.dentro?'✔ na sua alçada':'⚠ exige '+NEG_NIVEL_NOME[aa.exigido]}</small></div>`;}).join('');
+  }
+}
+function negUsarOpcao(i){const el=document.querySelectorAll('#ng-opcoes .ng-opt')[i];if(!el)return;const o=JSON.parse(el.dataset.o);Object.assign(NEG.sim,{descJ:o.descJ,descP:o.descP,entTipo:o.entTipo,entVal:o.entVal,parcelas:o.parcelas});negRender();}
+
+// ---------- variáveis e documentos ----------
+function negVars(p){
+  const d=p.d,e=NEG.cfg.empresa,c=d.calc||{},sel=(d.titulos||[]).filter(t=>t.sel!==false);
+  const tab=`<table><thead><tr><th>Tipo</th><th>ID</th><th>Ref.</th><th>Vencimento</th><th class="n">Valor</th><th class="n">Juros</th><th class="n">Total</th></tr></thead><tbody>${sel.map(t=>`<tr><td>${t.tipo}</td><td>${esc(t.id||'—')}</td><td>${esc(t.ref||'')}</td><td>${t.venc?ngData(t.venc):'—'}</td><td class="n">${ngR(t.valor)}</td><td class="n">${ngR(t.juros)}</td><td class="n">${ngR(t.total)}</td></tr>`).join('')}<tr><td colspan="6" class="n"><b>TOTAL</b></td><td class="n"><b>${ngR(c.T)}</b></td></tr></tbody></table>`;
+  const cr=`<table><thead><tr><th>Parcela</th><th>Vencimento</th><th class="n">Valor</th></tr></thead><tbody>${c.E>0?`<tr><td>${c.n<=0?'À vista':'Entrada'}</td><td>${ngData(d.sim.dataEntrada)}</td><td class="n">${ngR(c.E)}</td></tr>`:''}${(c.arr||[]).map(x=>`<tr><td>${x.n}/${c.n}</td><td>${ngData(x.venc)}</td><td class="n">${ngR(x.valor)}</td></tr>`).join('')}<tr><td colspan="2"><b>TOTAL</b></td><td class="n"><b>${ngR(c.totalAcordo)}</b></td></tr></tbody></table>`;
+  return {cliente:p.cliente,cliente_doc:d.sim.doc||'(CPF/CNPJ: preencher)',cliente_endereco:d.sim.end||'(endereço: preencher)',
+    valor_atualizado:ngR(c.T),desconto:`${ngR(c.desc)} (${ngP(c.descPct)})`,valor_acordo:ngR(c.totalAcordo),condicoes:negTextoCond(c,d.sim),
+    validade:ngData(d.validade_ate),data:ngData(hojeISO()),data_extenso:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),
+    responsavel:p.responsavel||(currentUser&&currentUser.nome)||'',prazo_dias:String(NEG.cfg.prazoNotificacaoDias),
+    empresa_razao:e.razao,empresa_cnpj:e.cnpj,empresa_endereco:e.endereco,empresa_representante:e.representante,empresa_encargos:e.encargosMora,cidade:e.cidade,foro:e.foro,
+    titulos_html:tab,cronograma_html:cr};
+}
+function negRenderModelo(tpl,vars,tipo){
+  const raw=['titulos_html','cronograma_html'];
+  const rep=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>raw.includes(k)?(vars[k]||''):esc(vars[k]!==undefined?vars[k]:m));
+  return tpl.split(/\n\s*\n/).map((par,i)=>{
+    const t=par.trim();if(!t)return '';
+    if(raw.includes((t.match(/^\{\{(\w+)\}\}$/)||[])[1]))return rep(t);
+    if(i===0)return `<h1 style="font-size:15px;text-align:center;margin:0 0 6px">${rep(t)}</h1>`;
+    if(/^\(MODELO PROVISÓRIO/.test(t))return `<p style="color:#B4232E;font-size:10px;text-align:center;margin:0 0 10px">${rep(t)}</p>`;
+    return `<p style="margin:0 0 8px;text-align:justify;line-height:1.5">${rep(t).replace(/\n/g,'<br>')}</p>`;
+  }).join('');
+}
+function negAssinaturas(tipo){
+  const linha=(r)=>`<div style="flex:1;min-width:200px;margin-top:34px"><div style="border-top:1px solid #000;padding-top:3px;font-size:10px">${r}</div></div>`;
+  if(tipo==='confissao')return `<div style="display:flex;gap:24px;flex-wrap:wrap">${linha('CREDORA')}${linha('DEVEDOR(A)')}</div><div style="display:flex;gap:24px;flex-wrap:wrap">${linha('Testemunha 1: nome e CPF')}${linha('Testemunha 2: nome e CPF')}</div>`;
+  return `<div style="display:flex;gap:24px;flex-wrap:wrap">${linha('Recebido por (assinatura, nome e data)')}</div>`;
+}
+function negDocHtml(tipo,p){
+  const tpl=NEG.cfg.modelos[tipo]||'';
+  return `<div class="rp-page">${negRenderModelo(tpl,negVars(p),tipo)}${negAssinaturas(tipo)}</div>`;
+}
+function negPropVirtual(){ // proposta "solta" do simulador, para gerar documentos antes de registrar
+  const s=NEG.sim,c=negCalc(s);
+  return {cliente:s.cliente,responsavel:(currentUser&&currentUser.nome)||'',d:{sim:{...s,titulos:undefined},titulos:s.titulos,calc:c,validade_ate:ngAddDias(hojeISO(),parseInt(s.validade)||5)}};
+}
+function negDocSim(tipo){
+  if(!NEG.sim.cliente||!negCalc(NEG.sim).sel.length){showToast('⚠️ Escolha o cliente e os títulos antes.','error');return;}
+  abrirPreviaRelatorio(negDocHtml(tipo,negPropVirtual()),tipo==='confissao'?'Confissão de dívida':'Notificação extrajudicial');
+}
+function negCopiarProposta(){
+  const s=NEG.sim;if(!s.cliente||!negCalc(s).sel.length){showToast('⚠️ Escolha o cliente e os títulos antes.','error');return;}
+  const p=negPropVirtual(),vars=negVars(p);
+  const txt=NEG.cfg.modelos.proposta.replace(/\{\{(\w+)\}\}/g,(m,k)=>vars[k]!==undefined?vars[k]:m);
+  negCopiar(txt);
+}
+function negCopiar(txt){
+  const ok=()=>showToast('✅ Texto copiado. É só colar no WhatsApp.','ok');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(()=>negCopiarFallback(txt,ok));}else negCopiarFallback(txt,ok);
+}
+function negCopiarFallback(txt,ok){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){prompt('Copie o texto:',txt);}t.remove();}
+
+// ---------- registrar proposta ----------
+function negMontaProposta(modo){
+  const s=NEG.sim,c=negCalc(s),al=negAlcada(c,s),agora=new Date().toISOString(),u=(currentUser&&currentUser.nome)||'';
+  if(!s.cliente.trim()){showToast('⚠️ Informe o cliente.','error');return null;}
+  if(!c.sel.length){showToast('⚠️ Selecione ao menos um título.','error');return null;}
+  if(c.totalAcordo<=0){showToast('⚠️ O valor do acordo está zerado.','error');return null;}
+  const base=s._uid?NEG.props.find(x=>x._uid===s._uid):null;
+  const p=base||{_uid:uid(),criado_em:agora,responsavel:u,d:{historico:[]}};
+  if(!p.d.numero){const ano=new Date().getFullYear();p.d.numero=`P-${ano}-${String(NEG.props.filter(x=>(x.d.numero||'').startsWith('P-'+ano)).length+1).padStart(4,'0')}`;}
+  p.cliente=s.cliente.trim();p.valor_original=c.T;p.valor_acordo=c.totalAcordo;p.desconto_pct=ng2(c.descPct);p.entrada=c.E;p.parcelas=c.n;
+  p.d.sim={...s,titulos:undefined};p.d.titulos=s.titulos;p.d.calc=c;p.d.alcada=al;p.d.validade_ate=ngAddDias(hojeISO(),parseInt(s.validade)||5);p.d.obs=s.obs;
+  const reg=(acao,obs)=>p.d.historico.push({em:agora,por:u,acao,obs:obs||''});
+  if(modo==='rascunho'){p.status='RASCUNHO';reg('Rascunho salvo');}
+  else if(al.dentro){p.status='APROVADA';p.d.aprovacao={status:'DISPENSADA',por:u,em:agora,nivel:al.meu,parecer:'Dentro da alçada do responsável'};reg('Proposta registrada','Dentro da alçada ('+NEG_NIVEL_NOME[al.meu]+'): aprovação dispensada');}
+  else{p.status='EM APROVAÇÃO';p.d.aprovacao={status:'PENDENTE',nivelExigido:al.exigido,motivos:negMotivos(c,s,al.meu)};reg('Enviada para aprovação','Exige '+NEG_NIVEL_NOME[al.exigido]+': '+negMotivos(c,s,al.meu).join('; '));}
+  return p;
+}
+async function negSalvarSim(modo){
+  const p=negMontaProposta(modo);if(!p)return;
+  const ok=await negPersistir(p);
+  if(ok!==false){NEG.sim=negSimNovo('');NEG.aba=modo==='rascunho'?'propostas':'propostas';negRender();negAbrirProposta(p._uid);}
+}
+
+// ---------- LISTA DE PROPOSTAS ----------
+function negHtmlPropostas(){
+  const ST=['RASCUNHO','EM APROVAÇÃO','APROVADA','ENVIADA','ACEITA','RECUSADA','REPROVADA','ACORDO GERADO','EXPIRADA'];
+  const todas=NEG.props.map(p=>({p,s:negStatusVis(p)})).sort((a,b)=>(b.p.criado_em||'').localeCompare(a.p.criado_em||''));
+  const q=normNome(NEG.fBusca);
+  const lista=todas.filter(x=>(!NEG.fStatus||x.s===NEG.fStatus)&&(!q||normNome(x.p.cliente).includes(q)||normNome(x.p.d.numero||'').includes(q)));
+  const mesAtual=hojeISO().slice(0,7);
+  const aceitasMes=todas.filter(x=>['ACEITA','ACORDO GERADO'].includes(x.s)&&(x.p.d.resposta&&x.p.d.resposta.em||'').slice(0,7)===mesAtual);
+  return `<div class="ng-kpis">
+    <div class="ng-k"><small>Em aprovação</small><b>${todas.filter(x=>x.s==='EM APROVAÇÃO').length}</b></div>
+    <div class="ng-k"><small>Aguardando o cliente</small><b>${todas.filter(x=>['APROVADA','ENVIADA'].includes(x.s)).length}</b></div>
+    <div class="ng-k"><small>Aceitas no mês</small><b>${aceitasMes.length}</b></div>
+    <div class="ng-k"><small>Valor aceito no mês</small><b>${ngR(aceitasMes.reduce((s,x)=>s+(+x.p.valor_acordo||0),0))}</b></div></div>
+    <div class="tab-chips" style="margin-bottom:10px"><button class="chip${NEG.fStatus?'':' on'}" onclick="NEG.fStatus='';negRender()">Todas <b>${todas.length}</b></button>${ST.map(s=>{const n=todas.filter(x=>x.s===s).length;return n?`<button class="chip${NEG.fStatus===s?' on':''}" onclick="NEG.fStatus='${s}';negRender()">${s} <b>${n}</b></button>`:'';}).join('')}</div>
+    <div class="toolbar fd-bar" style="margin-bottom:8px"><input type="text" placeholder="🔍 Buscar cliente ou nº da proposta..." value="${esc(NEG.fBusca)}" oninput="NEG.fBusca=this.value;negRenderLista()" style="min-width:280px"></div>
+    <div class="tbl-card"><div class="tbl-wrap"><table><thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Valor atualizado</th><th>Desconto</th><th>Valor do acordo</th><th>Condição</th><th>Responsável</th><th>Status</th><th></th></tr></thead><tbody id="neg-lista">${negLinhasProp(lista)}</tbody></table></div></div>`;
+}
+function negLinhasProp(lista){
+  return lista.length?lista.map(x=>{const p=x.p;return `<tr onclick="negAbrirProposta('${p._uid}')" style="cursor:pointer"><td>${esc(p.d.numero||'—')}</td><td>${ngData(p.criado_em)}</td><td><b>${esc(p.cliente)}</b></td><td>${ngR(p.valor_original)}</td><td>${ngP(p.desconto_pct)}</td><td><b>${ngR(p.valor_acordo)}</b></td><td>${p.parcelas>0?`${ngR(p.entrada)} + ${p.parcelas}×`:'À vista'}</td><td>${esc(p.responsavel||'')}</td><td><span class="ng-st ${NEG_ST[x.s]||'st-rascunho'}">${x.s}</span></td><td><button class="btn btn-outline btn-sm">Abrir</button></td></tr>`;}).join('')
+    :'<tr><td colspan="10" class="tbl-empty">Nenhuma proposta.</td></tr>';
+}
+function negRenderLista(){const q=normNome(NEG.fBusca);const lista=NEG.props.map(p=>({p,s:negStatusVis(p)})).sort((a,b)=>(b.p.criado_em||'').localeCompare(a.p.criado_em||'')).filter(x=>(!NEG.fStatus||x.s===NEG.fStatus)&&(!q||normNome(x.p.cliente).includes(q)||normNome(x.p.d.numero||'').includes(q)));const t=document.getElementById('neg-lista');if(t)t.innerHTML=negLinhasProp(lista);}
+
+// ---------- APROVAÇÕES (coordenação) ----------
+function negPodeAprovar(p){
+  if(p.status!=='EM APROVAÇÃO')return false;
+  const ex=(p.d.aprovacao&&p.d.aprovacao.nivelExigido)||'coordenacao',meu=ngNivelUsuario();
+  if(p.responsavel===((currentUser&&currentUser.nome)||''))return false; // ninguém aprova a própria proposta
+  if(ex==='excecao')return meu==='coordenacao';
+  return ngRank(meu)>=ngRank(ex)&&ngRank(meu)>=1;
+}
+function negHtmlAprovacoes(){
+  const meu=ngNivelUsuario();
+  if(ngRank(meu)<1)return '<div class="ng-card">Esta área é da Supervisão e da Coordenação. Suas propostas aguardando aprovação aparecem em <b>Propostas</b>.</div>';
+  const pend=NEG.props.filter(p=>p.status==='EM APROVAÇÃO').sort((a,b)=>(a.criado_em||'').localeCompare(b.criado_em||''));
+  if(!pend.length)return '<div class="ng-card">Nenhuma proposta aguardando aprovação. ✅</div>';
+  return pend.map(p=>{const c=p.d.calc,ap=p.d.aprovacao||{},pode=negPodeAprovar(p);
+    return `<div class="ng-card"><h3>${esc(p.cliente)} <small>${esc(p.d.numero||'')} · enviada por ${esc(p.responsavel||'')} em ${ngDH(p.criado_em)}</small></h3>
+      <div class="ng-mini"><div><small>Atualizado</small><b>${ngR(p.valor_original)}</b></div><div><small>Desconto</small><b>${ngP(p.desconto_pct)}</b></div><div><small>Valor do acordo</small><b>${ngR(p.valor_acordo)}</b></div><div><small>Condição</small><b>${p.parcelas>0?`${ngR(p.entrada)} + ${p.parcelas}×`:'À vista'}</b></div><div><small>Exige</small><b>${NEG_NIVEL_NOME[ap.nivelExigido||'coordenacao']}</b></div></div>
+      ${(ap.motivos||[]).length?`<div class="ng-alc pend"><b>Fora da alçada de ${esc(p.responsavel||'')}:</b><ul>${ap.motivos.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:''}
+      ${p.d.obs?`<p style="font-size:12.5px;color:var(--text2)">Obs.: ${esc(p.d.obs)}</p>`:''}
+      <div class="ng-acts"><button class="btn btn-outline" onclick="negAbrirProposta('${p._uid}')">Ver detalhes</button>
+        ${pode?`<button class="btn btn-primary" onclick="negDecidir('${p._uid}','APROVADA')">Aprovar</button><button class="btn btn-danger" onclick="negDecidir('${p._uid}','REPROVADA')">Reprovar</button>`:`<span style="font-size:12px;color:var(--text2);align-self:center">${p.responsavel===((currentUser&&currentUser.nome)||'')?'Você não pode aprovar a própria proposta.':'Seu nível não cobre esta alçada.'}</span>`}</div></div>`;}).join('');
+}
+
+// ---------- HISTÓRICO ----------
+function negHtmlHistorico(){
+  const fin=['ACEITA','RECUSADA','REPROVADA','ACORDO GERADO','EXPIRADA'];
+  const todas=NEG.props.map(p=>({p,s:negStatusVis(p)})).filter(x=>fin.includes(x.s)).sort((a,b)=>((b.p.d.resposta&&b.p.d.resposta.em)||b.p.atualizado_em||'').localeCompare((a.p.d.resposta&&a.p.d.resposta.em)||a.p.atualizado_em||''));
+  const q=normNome(NEG.fBusca),lista=todas.filter(x=>(!NEG.fStatus||x.s===NEG.fStatus)&&(!q||normNome(x.p.cliente).includes(q)));
+  const ac=todas.filter(x=>['ACEITA','ACORDO GERADO'].includes(x.s)),rc=todas.filter(x=>x.s==='RECUSADA');
+  const resp=ac.length+rc.length,taxa=resp?ac.length/resp*100:0,descMed=ac.length?ac.reduce((s,x)=>s+(+x.p.desconto_pct||0),0)/ac.length:0;
+  return `<div class="ng-kpis"><div class="ng-k"><small>Aceitas</small><b>${ac.length}</b></div><div class="ng-k"><small>Recusadas</small><b>${rc.length}</b></div><div class="ng-k"><small>Taxa de aceite</small><b>${ngP(taxa)}</b></div><div class="ng-k"><small>Desconto médio nas aceitas</small><b>${ngP(descMed)}</b></div><div class="ng-k"><small>Valor aceito</small><b>${ngR(ac.reduce((s,x)=>s+(+x.p.valor_acordo||0),0))}</b></div></div>
+    <div class="tab-chips" style="margin-bottom:10px"><button class="chip${NEG.fStatus?'':' on'}" onclick="NEG.fStatus='';negRender()">Todas <b>${todas.length}</b></button>${fin.map(s=>{const n=todas.filter(x=>x.s===s).length;return n?`<button class="chip${NEG.fStatus===s?' on':''}" onclick="NEG.fStatus='${s}';negRender()">${s} <b>${n}</b></button>`:'';}).join('')}</div>
+    <div class="tbl-card"><div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Proposta</th><th>Valor do acordo</th><th>Desconto</th><th>Resultado</th><th>Motivo / parecer</th><th>Por</th><th></th></tr></thead><tbody>
+    ${lista.length?lista.map(x=>{const p=x.p,r=p.d.resposta||{},ap=p.d.aprovacao||{};const motivo=x.s==='REPROVADA'?(ap.parecer||''):(r.motivo||'');const por=x.s==='REPROVADA'?(ap.por||''):(r.por||'');const quando=x.s==='REPROVADA'?ap.em:(r.em||p.atualizado_em);
+      return `<tr onclick="negAbrirProposta('${p._uid}')" style="cursor:pointer"><td>${ngData(quando)}</td><td><b>${esc(p.cliente)}</b></td><td>${esc(p.d.numero||'—')}</td><td>${ngR(p.valor_acordo)}</td><td>${ngP(p.desconto_pct)}</td><td><span class="ng-st ${NEG_ST[x.s]}">${x.s}</span></td><td style="white-space:normal;max-width:300px">${esc(motivo||'—')}</td><td>${esc(por)}</td><td><button class="btn btn-outline btn-sm">Abrir</button></td></tr>`;}).join(''):'<tr><td colspan="9" class="tbl-empty">Nenhuma proposta finalizada ainda.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+
+// ---------- DETALHE DA PROPOSTA ----------
+function negModal(html){
+  let bg=document.getElementById('neg-modal-bg');
+  if(!bg){bg=document.createElement('div');bg.className='modal-bg';bg.id='neg-modal-bg';bg.addEventListener('mousedown',e=>{if(e.target===bg)negFechar();});document.body.appendChild(bg);}
+  bg.innerHTML=`<div class="modal ng-modal">${html}</div>`;bg.classList.add('open');
+}
+function negFechar(){const bg=document.getElementById('neg-modal-bg');if(bg)bg.classList.remove('open');}
+function negAbrirProposta(uid){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p)return;
+  const d=p.d,c=d.calc||{},st=negStatusVis(p),meuNome=(currentUser&&currentUser.nome)||'',meu=ngNivelUsuario();
+  const sel=(d.titulos||[]).filter(t=>t.sel!==false);
+  const ehResp=p.responsavel===meuNome,pode=ehResp||ngRank(meu)>=1;
+  const A=[];
+  if(p.status==='RASCUNHO'&&pode){A.push(`<button class="btn btn-primary" onclick="negRegistrarExistente('${uid}')">${(d.alcada&&d.alcada.dentro)?'Registrar proposta':'Enviar para aprovação'}</button><button class="btn btn-outline" onclick="negRevisar('${uid}')">Editar no simulador</button><button class="btn btn-danger" onclick="negExcluir('${uid}')">Excluir</button>`);}
+  if(p.status==='EM APROVAÇÃO'&&negPodeAprovar(p))A.push(`<button class="btn btn-primary" onclick="negDecidir('${uid}','APROVADA')">Aprovar</button><button class="btn btn-danger" onclick="negDecidir('${uid}','REPROVADA')">Reprovar</button>`);
+  if(p.status==='APROVADA'&&pode)A.push(`<button class="btn btn-primary" onclick="negMarcarEnviada('${uid}')">Marcar como enviada ao cliente</button>`);
+  if(['APROVADA','ENVIADA'].includes(p.status)&&pode)A.push(`<button class="btn btn-success" onclick="negResposta('${uid}','ACEITA')">Cliente aceitou</button><button class="btn btn-danger" onclick="negResposta('${uid}','RECUSADA')">Cliente recusou</button>`);
+  if(p.status==='ACEITA'&&pode)A.push(`<button class="btn btn-primary" onclick="negGerarAcordo('${uid}')">Gerar acordo (Renegociação)</button>`);
+  if(['REPROVADA','RECUSADA','EXPIRADA'].includes(st)&&pode)A.push(`<button class="btn btn-outline" onclick="negRevisar('${uid}',true)">Nova proposta a partir desta</button>`);
+  const docs=['APROVADA','ENVIADA','ACEITA','ACORDO GERADO'].includes(p.status)?`<button class="btn btn-outline" onclick="negDocProp('${uid}','proposta')">Copiar texto da proposta</button><button class="btn btn-outline" onclick="negDocProp('${uid}','confissao')">Confissão de dívida</button><button class="btn btn-outline" onclick="negDocProp('${uid}','notificacao')">Notificação</button>`:`<button class="btn btn-outline" onclick="negDocProp('${uid}','notificacao')">Notificação</button>`;
+  negModal(`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 style="border:none;margin:0">${esc(p.cliente)}</h2><div style="color:var(--text2);font-size:12.5px">${esc(d.numero||'')} · criada em ${ngDH(p.criado_em)} por ${esc(p.responsavel||'')}</div></div><div>${negBadge(p)} <button class="btn btn-outline btn-sm" onclick="negFechar()">Fechar</button></div></div>
+    <div class="ng-mini" style="margin-top:14px"><div><small>Principal</small><b>${ngR(c.P)}</b></div><div><small>Juros</small><b>${ngR(c.J)}</b></div><div><small>Atualizado</small><b>${ngR(c.T)}</b></div><div><small>Desconto</small><b>${ngR(c.desc)} (${ngP(c.descPct)})</b></div><div><small>Valor do acordo</small><b>${ngR(p.valor_acordo)}</b></div><div><small>Validade</small><b>${ngData(d.validade_ate)}</b></div></div>
+    <div class="ng-grid" style="margin-top:6px"><div>
+      <div class="ng-card"><h3>Títulos consolidados <small>${sel.length}</small></h3><div style="overflow:auto"><table class="ng-tit"><thead><tr><th>Tipo</th><th>ID</th><th>Ref.</th><th>Venc.</th><th class="n">Valor</th><th class="n">Juros</th><th class="n">Total</th></tr></thead><tbody>${sel.map(t=>`<tr><td>${t.tipo}</td><td>${esc(t.id||'—')}</td><td>${esc(t.ref||'')}</td><td>${t.venc?ngData(t.venc):'—'}</td><td class="n">${ngR(t.valor)}</td><td class="n">${ngR(t.juros)}</td><td class="n">${ngR(t.total)}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="ng-card"><h3>Cronograma</h3><table class="ng-tit"><thead><tr><th>Parcela</th><th>Vencimento</th><th class="n">Valor</th></tr></thead><tbody>${c.E>0?`<tr><td>${c.n<=0?'À vista':'Entrada'}</td><td>${ngData(d.sim.dataEntrada)}</td><td class="n">${ngR(c.E)}</td></tr>`:''}${(c.arr||[]).map(x=>`<tr><td>${x.n}/${c.n}</td><td>${ngData(x.venc)}</td><td class="n">${ngR(x.valor)}</td></tr>`).join('')}</tbody></table></div>
+      ${d.aprovacao?`<div class="ng-alc ${d.aprovacao.status==='REPROVADA'?'exc':d.aprovacao.status==='PENDENTE'?'pend':'ok'}"><b>Aprovação:</b> ${d.aprovacao.status==='DISPENSADA'?'dispensada (dentro da alçada)':d.aprovacao.status==='PENDENTE'?'aguardando '+NEG_NIVEL_NOME[d.aprovacao.nivelExigido||'coordenacao']:d.aprovacao.status.toLowerCase()+' por '+esc(d.aprovacao.por||'')+' em '+ngDH(d.aprovacao.em)}${d.aprovacao.parecer?`<br>Parecer: ${esc(d.aprovacao.parecer)}`:''}</div>`:''}
+      ${d.resposta?`<div class="ng-alc ${d.resposta.status==='ACEITA'?'ok':'exc'}"><b>Resposta do cliente:</b> ${d.resposta.status.toLowerCase()} em ${ngData(d.resposta.em)}${d.resposta.motivo?`<br>${esc(d.resposta.motivo)}`:''}</div>`:''}
+    </div><div>
+      <div class="ng-card"><h3>Histórico</h3><div class="ng-tl">${(d.historico||[]).slice().reverse().map(h=>`<div><b>${esc(h.acao)}</b>${h.obs?`<br>${esc(h.obs)}`:''}<small>${esc(h.por||'')} · ${ngDH(h.em)}</small></div>`).join('')||'<small>Sem registros.</small>'}</div></div>
+      <div class="ng-card"><h3>Documentos</h3><div class="ng-acts" style="margin-top:0">${docs}</div></div>
+    </div></div>
+    <div class="ng-acts">${A.join('')}</div>`);
+}
+function negHist(p,acao,obs){p.d.historico.push({em:new Date().toISOString(),por:(currentUser&&currentUser.nome)||'',acao,obs:obs||''});}
+async function negRegistrarExistente(uid){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p)return;
+  const s=p.d.sim,c=negCalc({...s,titulos:p.d.titulos}),al=negAlcada(c,{...s}),agora=new Date().toISOString(),u=(currentUser&&currentUser.nome)||'';
+  p.d.calc=c;p.d.alcada=al;p.d.validade_ate=ngAddDias(hojeISO(),parseInt(s.validade)||5);
+  if(al.dentro){p.status='APROVADA';p.d.aprovacao={status:'DISPENSADA',por:u,em:agora,nivel:al.meu,parecer:'Dentro da alçada do responsável'};negHist(p,'Proposta registrada','Dentro da alçada: aprovação dispensada');}
+  else{p.status='EM APROVAÇÃO';p.d.aprovacao={status:'PENDENTE',nivelExigido:al.exigido,motivos:negMotivos(c,s,al.meu)};negHist(p,'Enviada para aprovação','Exige '+NEG_NIVEL_NOME[al.exigido]);}
+  await negPersistir(p);negRender();negAbrirProposta(uid);
+}
+function negPedirTexto(titulo,rotulo,obrigatorio,cb){
+  negModal(`<h2 style="border:none">${titulo}</h2><div class="ng-f"><label>${rotulo}${obrigatorio?' (obrigatório)':''}</label><textarea id="ng-txt" autofocus></textarea></div><div class="ng-acts"><button class="btn btn-primary" id="ng-ok">Confirmar</button><button class="btn btn-outline" onclick="negFechar()">Cancelar</button></div>`);
+  document.getElementById('ng-ok').onclick=()=>{const v=document.getElementById('ng-txt').value.trim();if(obrigatorio&&!v){showToast('⚠️ Preencha o campo.','error');return;}cb(v);};
+}
+function negDecidir(uid,dec){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p||!negPodeAprovar(p)){showToast('⚠️ Você não pode decidir esta proposta.','error');return;}
+  negPedirTexto(dec==='APROVADA'?'Aprovar proposta':'Reprovar proposta','Parecer',dec==='REPROVADA',async parecer=>{
+    p.status=dec;p.d.aprovacao={...p.d.aprovacao,status:dec,por:(currentUser&&currentUser.nome)||'',em:new Date().toISOString(),nivel:ngNivelUsuario(),parecer};
+    negHist(p,dec==='APROVADA'?'Aprovada pela '+NEG_NIVEL_NOME[ngNivelUsuario()]:'Reprovada pela '+NEG_NIVEL_NOME[ngNivelUsuario()],parecer);
+    if(dec==='APROVADA')p.d.validade_ate=ngAddDias(hojeISO(),parseInt(p.d.sim.validade)||5);
+    await negPersistir(p);negFechar();negRender();
+  });
+}
+async function negMarcarEnviada(uid){const p=NEG.props.find(x=>x._uid===uid);if(!p)return;p.status='ENVIADA';negHist(p,'Proposta enviada ao cliente');await negPersistir(p);negAbrirProposta(uid);negRender();}
+function negResposta(uid,res){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p)return;
+  negPedirTexto(res==='ACEITA'?'Registrar aceite do cliente':'Registrar recusa do cliente',res==='ACEITA'?'Como o cliente aceitou? (ex.: WhatsApp, ligação, e-mail)':'Motivo da recusa',true,async motivo=>{
+    p.status=res;p.d.resposta={status:res,em:hojeISO(),motivo,por:(currentUser&&currentUser.nome)||''};
+    negHist(p,res==='ACEITA'?'Cliente aceitou a proposta':'Cliente recusou a proposta',motivo);
+    await negPersistir(p);negRender();negAbrirProposta(uid);
+  });
+}
+function negDocProp(uid,tipo){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p)return;
+  if(tipo==='proposta'){const vars=negVars(p);negCopiar(NEG.cfg.modelos.proposta.replace(/\{\{(\w+)\}\}/g,(m,k)=>vars[k]!==undefined?vars[k]:m));return;}
+  negFechar();
+  abrirPreviaRelatorio(negDocHtml(tipo,p),tipo==='confissao'?'Confissão de dívida':'Notificação extrajudicial');
+  p.d.docs=p.d.docs||{};p.d.docs[tipo]=ngDH(new Date().toISOString());negHist(p,(tipo==='confissao'?'Confissão de dívida':'Notificação')+' gerada para impressão');negPersistir(p);
+}
+async function negGerarAcordo(uid){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p||p.status!=='ACEITA')return;
+  const c=p.d.calc,ids=[...new Set((p.d.titulos||[]).filter(t=>t.sel!==false).map(t=>t.id).filter(Boolean))].join(', ');
+  const ent=c.E,parc=c.vParc;
+  const obj={_uid:uid_(),id:ids||p.d.numero,cliente:p.cliente,vliq:c.P,vneg:p.valor_acordo,vparc:ng2(p.valor_acordo-ent),data:hojeISO(),entrada:ent||null,parcelas:c.n||null,vparcela:parc||null,tpago:0,taberto:p.valor_acordo,tvencer:null,ano:String(new Date().getFullYear()),status:'EM ABERTO',obs:`Acordo ${p.d.numero} gerado no módulo de Negociação. Entrada ${ngR(ent)} em ${ngData(p.d.sim.dataEntrada)}.`};
+  await upsert('renegociacao',obj);
+  p.status='ACORDO GERADO';p.d.acordo_uid=obj._uid;negHist(p,'Acordo gerado na aba Renegociação','Total negociado '+ngR(p.valor_acordo));
+  await negPersistir(p);negRender();negAbrirProposta(uid);
+  showToast('✅ Acordo criado na aba Renegociação','ok');
+}
+const uid_=()=>uid();
+function negRevisar(uid,copia){
+  const p=NEG.props.find(x=>x._uid===uid);if(!p)return;
+  const s={...p.d.sim,titulos:(p.d.titulos||[]).map(t=>({...t}))};
+  s._uid=copia?null:p._uid;s.origem=copia?p.d.numero:'';
+  NEG.sim=s;NEG.aba='simulador';negFechar();negRender();
+}
+async function negExcluir(uid){if(!confirm('Excluir este rascunho?'))return;await negApagar(uid);negFechar();negRender();}
+
+// ---------- CONFIGURAÇÕES (administradora) ----------
+function negHtmlConfig(){
+  const cfg=NEG.cfg,e=cfg.empresa,A=cfg.alcadas;
+  const us=(typeof USERS!=='undefined')?Object.values(USERS).filter((u,i,a)=>a.findIndex(x=>x.nome===u.nome)===i):[];
+  const campos=[['descJurosMax','Desc. máx. juros (%)'],['descPrincipalMax','Desc. máx. principal (%)'],['entradaMinPct','Entrada mín. (%)'],['parcMax','Parcelas máx.'],['parcelaMin','Parcela mín. (R$)']];
+  const vars=['cliente','cliente_doc','cliente_endereco','valor_atualizado','desconto','valor_acordo','condicoes','titulos_html','cronograma_html','validade','data','data_extenso','responsavel','prazo_dias','empresa_razao','empresa_cnpj','empresa_endereco','empresa_representante','empresa_encargos','cidade','foro'];
+  const modelo=(k,nome)=>`<div class="ng-card"><h3>${nome} <small><button class="btn btn-ghost btn-sm" onclick="negRestaurarModelo('${k}')">Restaurar modelo provisório</button></small></h3><div class="ng-chips">${vars.map(v=>`<span onclick="negInserirVar('ng-m-${k}','{{${v}}}')">{{${v}}}</span>`).join('')}</div><div class="ng-f"><textarea id="ng-m-${k}" style="min-height:220px;font-family:Consolas,monospace;font-size:12px">${esc(cfg.modelos[k])}</textarea></div></div>`;
+  return `<div class="ng-card"><h3>Alçadas de negociação <small>quem pode conceder o quê sem aprovação (conforme o POP de cobrança)</small></h3>
+      <table class="ng-alcg"><thead><tr><th>Nível</th>${campos.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>
+      ${NEG_NIVEIS.map(n=>`<tr><td><b>${NEG_NIVEL_NOME[n]}</b></td>${campos.map(c=>`<td><input type="number" step="0.5" id="ng-a-${n}-${c[0]}" value="${A[n][c[0]]}"></td>`).join('')}</tr>`).join('')}</tbody></table>
+      <div class="ng-row" style="margin-top:14px"><div class="ng-f"><label>Juros do parcelamento (% a.m.)</label><input type="number" step="0.1" id="ng-c-jp" value="${cfg.jurosParcelamentoMes}"></div><div class="ng-f"><label>Validade da proposta (dias)</label><input type="number" id="ng-c-val" value="${cfg.validadeDias}"></div><div class="ng-f"><label>Prazo da notificação (dias)</label><input type="number" id="ng-c-pn" value="${cfg.prazoNotificacaoDias}"></div></div></div>
+    <div class="ng-card"><h3>Quem é cada nível <small>por padrão: Nara = Coordenação, Kelly e Paulo = Supervisão, cobradoras = Cobradora</small></h3><div class="ng-row">${us.map(u=>{const nm=u.nome.toLowerCase(),at=(cfg.usuarios[nm])||(u.role==='admin'?'coordenacao':u.role==='editor'?'supervisao':'cobradora');return `<div class="ng-f"><label>${esc(u.nome)}</label><select id="ng-u-${nm}">${NEG_NIVEIS.map(n=>`<option value="${n}"${at===n?' selected':''}>${NEG_NIVEL_NOME[n]}</option>`).join('')}</select></div>`;}).join('')}</div></div>
+    <div class="ng-card"><h3>Dados da empresa <small>usados nos documentos</small></h3><div class="ng-row">
+      ${[['razao','Razão social'],['cnpj','CNPJ'],['endereco','Endereço'],['cidade','Cidade'],['foro','Foro (comarca)'],['representante','Representante legal'],['encargosMora','Encargos de mora (texto)']].map(([k,l])=>`<div class="ng-f"><label>${l}</label><input id="ng-e-${k}" value="${esc(e[k])}"></div>`).join('')}</div></div>
+    ${modelo('proposta','Texto da proposta (WhatsApp)')}${modelo('confissao','Modelo de confissão de dívida')}${modelo('notificacao','Modelo de notificação')}
+    <div class="ng-card"><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="ng-c-prov" ${cfg.provisorio?'checked':''}> Parâmetros ainda provisórios (mostra o aviso para todos)</label>
+      <div class="ng-acts"><button class="btn btn-primary" onclick="negGravarCfg()">Salvar configurações</button></div></div>`;
+}
+function negInserirVar(id,txt){const t=document.getElementById(id);if(!t)return;const a=t.selectionStart||0,b=t.selectionEnd||0;t.value=t.value.slice(0,a)+txt+t.value.slice(b);t.focus();t.selectionStart=t.selectionEnd=a+txt.length;}
+function negRestaurarModelo(k){const m={confissao:NEG_TXT_CONFISSAO,notificacao:NEG_TXT_NOTIFICACAO,proposta:NEG_TXT_PROPOSTA};if(confirm('Voltar ao texto provisório?'))document.getElementById('ng-m-'+k).value=m[k];}
+async function negGravarCfg(){
+  const g=id=>document.getElementById(id),cfg=NEG.cfg;
+  NEG_NIVEIS.forEach(n=>['descJurosMax','descPrincipalMax','entradaMinPct','parcMax','parcelaMin'].forEach(k=>{cfg.alcadas[n][k]=parseFloat(g(`ng-a-${n}-${k}`).value)||0;}));
+  cfg.jurosParcelamentoMes=parseFloat(g('ng-c-jp').value)||0;cfg.validadeDias=parseInt(g('ng-c-val').value)||5;cfg.prazoNotificacaoDias=parseInt(g('ng-c-pn').value)||5;
+  ['razao','cnpj','endereco','cidade','foro','representante','encargosMora'].forEach(k=>{cfg.empresa[k]=g('ng-e-'+k).value;});
+  ['confissao','notificacao','proposta'].forEach(k=>{cfg.modelos[k]=g('ng-m-'+k).value;});
+  cfg.usuarios={};Object.values(USERS).forEach(u=>{const el=g('ng-u-'+u.nome.toLowerCase());if(el)cfg.usuarios[u.nome.toLowerCase()]=el.value;});
+  cfg.provisorio=g('ng-c-prov').checked;
+  await negSalvarCfg();negRender();
+}
+
 // Importar/Exportar/Baixa/Novo: sobem para o canto direito do título, compactos (como o botão Filtros)
 function reposicionaAcoes(){
   document.querySelectorAll('.panel').forEach(pn=>{
