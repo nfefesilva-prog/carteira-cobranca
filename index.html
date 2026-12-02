@@ -5955,6 +5955,7 @@ function negCalc(s){
 // menor alçada que cobre as condições + motivos de quem não cobre
 function negMotivos(c,s,nivel){
   const a=NEG.cfg.alcadas[nivel],m=[];
+  if(c.B<=0)return m;
   if((+s.descJ||0)>a.descJurosMax+1e-9)m.push(`desconto nos juros de ${ngP(s.descJ)} (máx. ${ngP(a.descJurosMax)})`);
   if((+s.descP||0)>a.descPrincipalMax+1e-9)m.push(`desconto no principal de ${ngP(s.descP)} (máx. ${ngP(a.descPrincipalMax)})`);
   if(c.n>0&&c.entPct<a.entradaMinPct-1e-9)m.push(`entrada de ${ngP(c.entPct)} (mín. ${ngP(a.entradaMinPct)})`);
@@ -6069,6 +6070,11 @@ function negTextoCond(c,s){
 function negSimAtualiza(){
   const box=document.getElementById('ng-res');if(!box||!NEG.sim)return;
   const s=NEG.sim,c=negCalc(s),al=negAlcada(c,s);
+  if(!c.sel.length){ // sem títulos: nada a simular nem a avaliar na alçada
+    box.innerHTML='<div class="ng-hero"><small>Valor do acordo</small><div class="v">R$ 0,00</div><div class="l"><span>Escolha o cliente e marque os títulos para simular.</span></div></div>';
+    const op0=document.getElementById('ng-opcoes');if(op0)op0.innerHTML='<p style="color:var(--text2);font-size:12.5px">Selecione os títulos para ver as opções.</p>';
+    return;
+  }
   const cls=al.dentro?'ok':(al.exigido==='excecao'?'exc':'pend');
   const msg=al.dentro?`<b>Dentro da sua alçada</b> (${NEG_NIVEL_NOME[al.meu]}). Não precisa de aprovação.`
     :`<b>Requer aprovação: ${NEG_NIVEL_NOME[al.exigido]}.</b>${al.motivos.length?`<ul>${al.motivos.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}`;
