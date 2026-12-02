@@ -266,3 +266,6 @@ body.jur{background:var(--bg)!important}
 .rel-prev-body .rp-page{background:#fff;padding:22px 26px;border-radius:10px;box-shadow:var(--sh);margin-bottom:16px;page-break-after:auto}
 
 .mini-aging{display:none!important}
+
+/* botão de alterações não enviadas / atualizar */
+#sync-badge{font-weight:700}
